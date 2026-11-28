@@ -3,6 +3,7 @@ title: About Me
 icon: fas fa-user
 order: 1
 ---
+<script>document.title = 'About | Einar Lundqvist';</script>
 <p class="pf-typer" data-phrases="Architecture enjoyer|Blue noise <3|Guessr gamer|Coffee powered"></p>
 <figure class="pf-portrait" style="shape-outside: url('{{ '/assets/img/about.png' | relative_url }}');">
   <img src="{{ '/assets/img/portrait.png' | relative_url }}" alt="Einar Lundqvist" loading="lazy">
@@ -66,7 +67,7 @@ order: 1
 </ul>
 </section>
 
-<p class="pf-home-cta"><span class="pf-cv-wrap"><a class="pf-btn" href="{{ '/assets/resume.pdf' | relative_url }}" target="_blank" rel="noopener">CV <i class="fas fa-arrow-up-right-from-square"></i></a><a class="pf-cv-pop" href="{{ '/assets/resume.pdf' | relative_url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span style="background-image:url('/assets/img/cvpreview.png')"></span></a></span></p>
+<p class="pf-home-cta"><span class="pf-cv-wrap"><a class="pf-btn" href="{{ '/cv/' | relative_url }}">CV <i class="fas fa-arrow-right"></i></a><a class="pf-cv-pop" href="{{ '/cv/' | relative_url }}" tabindex="-1" aria-hidden="true"><span style="background-image:url('/assets/img/cvpreview.png')"></span></a></span></p>
 
 <p class="pf-disclaimer">All trademarked logos are the property of their owners and are not shown for affiliation.</p>
 {% include pf-bend.html %}

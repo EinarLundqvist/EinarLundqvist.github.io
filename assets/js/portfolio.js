@@ -10,10 +10,18 @@
     document.body.appendChild(tip);
 
     function place(x, y) {
-      var gap = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+      var gap = 14, edge = 8;
+      var w = tip.offsetWidth, h = tip.offsetHeight;
+      var vw = document.documentElement.clientWidth;   // width without the scrollbar
       var left = x + gap, top = y + gap;
-      if (left + w > innerWidth - 8) left = x - w - gap; // flip near the right edge
-      if (top + h > innerHeight - 8) top = y - h - gap;  // flip near the bottom edge
+
+      if (left + w > vw - edge) left = x - w - gap;            // flip near the right edge
+      if (top + h > innerHeight - edge) top = y - h - gap;     // flip near the bottom edge
+
+      /* always keep the whole box on screen */
+      left = Math.max(edge, Math.min(left, vw - w - edge));
+      top = Math.max(edge, Math.min(top, innerHeight - h - edge));
+
       tip.style.transform = "translate(" + left + "px," + top + "px)";
     }
     function show(el, x, y) {

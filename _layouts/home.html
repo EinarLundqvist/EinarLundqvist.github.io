@@ -39,6 +39,27 @@ layout: default
   {% endfor %}
 {% endif %}
 
+{%- comment -%} ===== GAME PROJECTS: change these three names to swap them (shown in this order) ===== {%- endcomment -%}
+{% assign pf_game = 'project-three,project-four,project-five' | split: ',' %}
+
+{% assign main_posts = '' | split: '' %}
+{% assign game_posts = '' | split: '' %}
+{% for post in posts %}
+  {% assign slug = post.url | split: '/' | last %}
+  {% unless pf_game contains slug %}
+    {% assign main_posts = main_posts | push: post %}
+  {% endunless %}
+{% endfor %}
+{% for name in pf_game %}
+  {% for post in posts %}
+    {% assign slug = post.url | split: '/' | last %}
+    {% if slug == name %}
+      {% assign game_posts = game_posts | push: post %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% assign posts = main_posts | concat: game_posts %}
+
 <div class="pf-works pf-ledger">
   {% for post in posts %}
     {%- comment -%} Preview image {%- endcomment -%}
@@ -53,6 +74,13 @@ layout: default
       {%- endif -%}
       {%- assign pf_alt = post.image.alt | default: post.title | xml_escape -%}
     {%- endif -%}
+
+{% if forloop.index0 == main_posts.size and game_posts.size > 0 %}
+  <div class="pf-work pf-work-head">
+    <h2>Game Projects</h2>
+  </div>
+{% endif %}
+
     <article class="pf-work">
       <a href="{{ post.url | relative_url }}" class="pf-link">
         <div class="pf-shot">

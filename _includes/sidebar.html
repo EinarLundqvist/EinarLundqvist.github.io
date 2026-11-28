@@ -53,12 +53,12 @@
         </li>
         <!-- .nav-item -->
         {% if tab.url == '/about/' %}
-        <li class="nav-item cv-item">
-          <a href="{{ '/assets/resume.pdf' | relative_url }}" class="nav-link" target="_blank" rel="noopener">
+        <li class="nav-item cv-item{% if page.url == '/cv/' %} active{% endif %}">
+          <a href="{{ '/cv/' | relative_url }}" class="nav-link">
             <i class="fa-fw fas fa-file-pdf"></i>
             <span>CV</span>
           </a>
-          <a href="{{ '/assets/resume.pdf' | relative_url }}" class="cv-peek" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <a href="{{ '/cv/' | relative_url }}" class="cv-peek" tabindex="-1" aria-hidden="true">
             <span class="cv-peek-clip"><img src="{{ '/assets/img/cvpreview.png' | relative_url }}" alt=""></span>
           </a>
         </li>

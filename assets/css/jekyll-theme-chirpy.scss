@@ -1877,3 +1877,214 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 #back-to-top {
   z-index: 10 !important;
 }
+
+/* CV reader */
+#pf-cv-view canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
+  border-radius: 3px;
+}
+
+
+/* reserve the CV's space while it loads */
+#pf-cv-view {
+  width: 100%;
+  aspect-ratio: 210 / 297;     /* one A4 page */
+  margin-bottom: 1.5rem;
+}
+
+#pf-cv-view canvas:last-child {
+  margin-bottom: 0;
+}
+
+/* round download badge on the CV preview */
+.pf-cv-get .pf-cv-pop > span {
+  position: relative;
+}
+
+.pf-cv-get .pf-cv-pop > span::after {
+  content: "\f019";                      /* same as fa-download */
+  font: 900 1.75rem/1 "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 6 Pro", "Font Awesome 5 Free";
+  color: var(--pf-neon);
+  position: absolute;
+  top: calc(30% - 2rem);
+  left: calc(50% - 2rem);
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230f0f0f' fill-opacity='.85'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* "Game Projects" centered inside the ascii divider */
+.pf-ledger .pf-work.pf-work-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pf-ledger .pf-work.pf-work-head::before,
+.pf-ledger .pf-work.pf-work-head::after {
+  content: "░░▒▒▓▓▒░░▒▓▒░▓▒░░▓▓▒░▒▓░░▒▒▓░▒░▓▒▓░░▒░▓▒▒░▓░▒▓▒░░▓▒▓▒░▒▓░░▒▒▓▒░▓░▒▒░▓▓▒░░▒▓▒░▒░▓▒▓░░▒▒░▓▒░▒▓▒░▓░░▒▓▓▒░░▒▓▒";
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 12px/1 var(--pf-mono);
+  color: var(--pf-ring);
+}
+
+/* no second divider under the title */
+.pf-ledger .pf-work.pf-work-head + .pf-work::before {
+  content: none;
+}
+
+.pf-work-head h2 {
+  flex: none;
+  margin: 0;
+  font: 700 1rem/1 var(--pf-display);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--pf-neon);
+}
+
+/* make the Game Projects divider stand out */
+.pf-ledger .pf-work.pf-work-head {
+  margin-block: 5rem 2rem;
+  gap: 1.5rem;
+}
+
+.pf-ledger .pf-work.pf-work-head::before,
+.pf-ledger .pf-work.pf-work-head::after {
+  font-size: 14px;
+  color: var(--pf-neon);
+  opacity: 1;
+}
+
+/* fade toward the outer edges */
+.pf-ledger .pf-work.pf-work-head::before {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000);
+  mask-image: linear-gradient(to right, transparent, #000);
+  direction: rtl;
+}
+
+.pf-ledger .pf-work.pf-work-head::after {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000);
+  mask-image: linear-gradient(to left, transparent, #000);
+}
+
+.pf-work-head h2 {
+  font-size: 1.5rem;
+  letter-spacing: .22em;
+  color: var(--pf-paper);
+}
+
+/* subtle gap before the last three lines (game projects) */
+#sidebar .nav-sub .nav-sub-item:nth-last-child(3) {
+  margin-left: .35rem;
+}
+
+/* the line before the gap also covers the gap when hovering */
+#sidebar .nav-sub .nav-sub-item:nth-last-child(4) .nav-sub-link {
+  margin-right: calc(-.6rem - 4px);    /* gap rule + spacing between lines */
+  padding-right: calc(.6rem + 4px);
+  background-origin: content-box;      /* line stops where it did before */
+  background-clip: content-box;
+}
+
+/* ========== CV page ========== */
+.pf-cv {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* viewfinder corners, outside the page so they never cover text */
+.pf-cv-frame {
+  --l: 1.1rem;
+  --c: linear-gradient(var(--pf-neon), var(--pf-neon));
+  position: relative;
+  padding: 14px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      var(--c) left top / var(--l) 2px no-repeat,
+      var(--c) left top / 2px var(--l) no-repeat,
+      var(--c) right top / var(--l) 2px no-repeat,
+      var(--c) right top / 2px var(--l) no-repeat,
+      var(--c) left bottom / var(--l) 2px no-repeat,
+      var(--c) left bottom / 2px var(--l) no-repeat,
+      var(--c) right bottom / var(--l) 2px no-repeat,
+      var(--c) right bottom / 2px var(--l) no-repeat;
+  }
+}
+
+#pf-cv-view {
+  width: 100%;
+  aspect-ratio: 210 / 297;     /* reserves one A4 page while loading */
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.5rem;
+  }
+
+  canvas:last-child { margin-bottom: 0; }
+}
+
+.pf-cv-frame:not(.is-ready) canvas { opacity: 0; }
+
+/* one orange scan line uncovers the CV */
+@media (prefers-reduced-motion: no-preference) {
+  .pf-cv-frame.is-ready #pf-cv-view {
+    animation: pf-cv-reveal .9s linear both;
+  }
+
+  .pf-cv-frame.is-ready::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 14px;
+    height: 1px;
+    background: var(--pf-neon);
+    box-shadow: 0 0 .4rem var(--pf-neon);
+    pointer-events: none;
+    animation: pf-cv-scan .9s linear backwards;
+    animation: pf-cv-scan .9s linear forwards;
+  }
+}
+
+@keyframes pf-cv-reveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes pf-cv-scan {
+  0% { top: 14px; opacity: 1; }
+  92% { opacity: 1; }
+  100% { top: calc(100% - 16px); opacity: 0; }
+}
+
+.pf-cv-actions {
+  margin: 2.5rem 0 2rem;
+  padding-left: 14px;
+  text-align: left;
+}
+
+/* clickable links over the CV */
+.pf-cv-page { position: relative; margin-bottom: 1.5rem; }
+.pf-cv-page:last-child { margin-bottom: 0; }
+#pf-cv-view .pf-cv-page canvas { margin: 0; }
+#pf-cv-view .pf-cv-page a {
+  position: absolute;
+  border: 0;
+  text-decoration: none;
+}
