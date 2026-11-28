@@ -27,7 +27,7 @@ url: "https://einarlundqvist.github.io"
 baseurl: ""
 
 github:
-  username: # TODO: add your GitHub username to show the GitHub icon in the sidebar
+  username: EinarLundqvist
 
 twitter:
   username: # not used
@@ -39,11 +39,8 @@ social:
   email: einar.lundqvist@gmail.com
   fediverse_handle: # fill in your fediverse handle. E.g. "@username@domain.com"
   links:
-    # The first element serves as the copyright owner's link
-    # https://github.com/username # TODO: change to your GitHub (or LinkedIn) homepage
-    # Uncomment below to add more social links
-    # - https://www.facebook.com/username
-    # - https://www.linkedin.com/in/username
+    - https://www.linkedin.com/in/einar-lundqvist-0b74a72bb/
+    - https://github.com/EinarLundqvist
 
 # Site Verification Settings
 webmaster_verifications:
