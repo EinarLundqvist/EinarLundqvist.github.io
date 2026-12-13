@@ -7,10 +7,6 @@
 {%- endif -%}
 ';
 
-/* ==========================================================================
-   Portfolio customisation (everything below is yours)
-   ========================================================================== */
-
 :root {
   --pf-neon: #e4a149;
   --pf-paper: #a7a7a7;
@@ -224,7 +220,7 @@ html::-webkit-scrollbar-thumb {
   display: block;
   min-height: 0;
   overflow: hidden;
-  padding-inline: 1rem;                  /* room so the tilted corners aren't cut */
+  padding-inline: 1.25rem;   /* room for the glow and tilted corners */
 }
 
 #sidebar .cv-item .cv-peek img {
@@ -232,14 +228,13 @@ html::-webkit-scrollbar-thumb {
   width: var(--cv-w);
   max-width: 100%;
   height: auto;
-  margin: 0 auto calc(.5rem - var(--cv-hide));   /* pulls the box up by the hidden part */
-  border: 0;                             /* no outline */
-  border-radius: .2rem;        /* rounded only at the bottom */
+  margin: 0 auto calc(1.5rem - var(--cv-hide));   /* a bit more room for the shadow */
+  border: 0;
+  border-radius: .2rem;
   transform-origin: 50% 0;
-  translate: 0 -105%;                    /* closed: fully hidden */
+  translate: 0 -105%;
   rotate: 0deg;
-  transition: translate .5s cubic-bezier(.22, 1, .36, 1),
-              rotate .5s cubic-bezier(.22, 1, .36, 1);
+  border: var(--pf-neon) dashed 2px;
 }
 
 #sidebar .cv-item:hover .cv-peek img,
@@ -1224,6 +1219,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   display: block;
   aspect-ratio: 210 / 297;  /* A4 page */
   background: top center / cover no-repeat;
+  border: 2px dashed var(--pf-neon);
   border-radius: .2rem;
   transform-origin: 50% 100%;
   translate: 0 110%;        /* closed: hidden behind the button's top edge */
@@ -1250,7 +1246,22 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   text-decoration: none !important;
 }
 
+#sidebar #avatar {
+  transform: none !important;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50% !important;
+  box-shadow: none !important;      /* removes the theme's ring or glow */
+  overflow: hidden;
+  background-color: #00000028;
+}
+
 #sidebar #avatar img {
+  filter: blur(0.3px);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
   transition: scale .3s ease !important;
 }
 
@@ -2022,6 +2033,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
       var(--c) left bottom / 2px var(--l) no-repeat,
       var(--c) right bottom / var(--l) 2px no-repeat,
       var(--c) right bottom / 2px var(--l) no-repeat;
+      filter: drop-shadow(0 2px 4px rgb(0 0 0 / 1));
   }
 }
 
@@ -2087,4 +2099,21 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   position: absolute;
   border: 0;
   text-decoration: none;
+}
+#pf-cv-view {
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.5rem;
+    box-shadow:
+      0 2px 4px rgb(0 0 0 / .15),
+      0 12px 32px rgb(0 0 0 / .25);
+  }
+}
+
+/* let the clip-path extend past the box so the shadow isn't cut off */
+@keyframes pf-cv-reveal {
+  from { clip-path: inset(0 -3rem 100% -3rem); }
+  to   { clip-path: inset(0 -3rem -3rem -3rem); }
 }

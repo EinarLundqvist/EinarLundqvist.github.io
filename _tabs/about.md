@@ -5,9 +5,6 @@ order: 1
 ---
 <script>document.title = 'About | Einar Lundqvist';</script>
 <p class="pf-typer" data-phrases="Architecture enjoyer|Blue noise <3|Guessr gamer|Coffee powered"></p>
-<figure class="pf-portrait" style="shape-outside: url('{{ '/assets/img/about.png' | relative_url }}');">
-  <img src="{{ '/assets/img/portrait.png' | relative_url }}" alt="Einar Lundqvist" loading="lazy">
-</figure>
 <section class="pf-section">
 <p>Jag är en Technical Artist med fokus på shaders. Jag Studerar Procedural Art på The Game Assembly (TGA) i Stockholm och har en bakgrund i spelprogrammering. <strong>Jag söker en praktikplats i höst (2027)</strong> där jag kan vidareutvecklas inom tech art och få nya kunskaper inom shaders, rendering och video game graphics!</p>
 </section>
