@@ -52,7 +52,7 @@ permalink: /cv/
     }
   } catch (e) {
     console.error(e);
-    box.textContent = 'CV:t kunde inte visas. Ladda ner det istället.';
+    box.textContent = window.pfT ? window.pfT('CV:t kunde inte visas. Ladda ner det istället.') : 'CV:t kunde inte visas. Ladda ner det istället.';
   }
   box.parentElement.classList.add('is-ready');
 </script>

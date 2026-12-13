@@ -234,6 +234,39 @@
 
     function render(s) { text.textContent = s; }
 
+    var run = 0, i = 0, stopped = false;
+
+    // replaces the shared sleep in here: a stopped animation never wakes up again
+    function sleep(ms) {
+      var mine = run;
+      return new Promise(function (r) { setTimeout(function () { if (mine === run) r(); }, ms); });
+    }
+
+    var en = document.documentElement.hasAttribute('data-pf-lang');
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'pf-typer-toggle';
+    el.insertBefore(toggle, text);
+
+    function update() {
+      var label = stopped ? (en ? 'Start typing' : 'Starta skrivningen')
+                          : (en ? 'Stop typing' : 'Stoppa skrivningen');
+      toggle.title = label;
+      toggle.setAttribute('aria-label', label);
+      toggle.innerHTML = '<i class="fas fa-' + (stopped ? 'play' : 'pause') + '" aria-hidden="true"></i>';
+      el.classList.toggle('is-stopped', stopped);
+    }
+
+    toggle.addEventListener('click', function () {
+      stopped = !stopped; 
+      run++;                        // cancels the loop that is running
+      el.classList.remove('is-typing');
+      if (stopped) render(phrases[i]);   // show the whole phrase
+      else loop(true);
+      update();
+    });
+    update();
+
     async function typeOut(phrase) {
       el.classList.add('is-typing');
       var out = '';
@@ -270,16 +303,19 @@
       el.classList.remove('is-typing');
     }
 
-    (async function loop() {
-      var i = 0;
+      async function loop(resumed) {
       while (true) {
-        await typeOut(phrases[i]);
-        await sleep(HOLD);
+        if (!resumed) {
+          await typeOut(phrases[i]);
+          await sleep(HOLD);
+        }
+        resumed = false;
         await eraseAll();
         await sleep(GAP);
         i = (i + 1) % phrases.length;
       }
-    })();
+    }
+    loop();
   }
 
   function init() { document.querySelectorAll('.pf-typer').forEach(setup); }
@@ -584,7 +620,7 @@ document.addEventListener('click', function (e) {
     var note = document.createElement('div');
     note.className = 'pf-tip is-on';
     note.setAttribute('role', 'status');
-    note.textContent = 'Kopierad!';
+    note.textContent = window.pfT ? window.pfT('Kopierad!') : 'Kopierad!';
     document.body.appendChild(note);
 
     var r = btn.getBoundingClientRect();
@@ -634,6 +670,85 @@ document.addEventListener('click', function (e) {
 
     narrow.addEventListener('change', update);
     update();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+
+/* CV download button: a small square follows you down the CV, then unfolds into the real button */
+(function () {
+  var TOP = 90;      // px from the top of the window where the square stops and follows you
+  var INSET = 28;    // px in from the top right corner of the CV frame
+  var SIZE = 38;     // width of the square (same as 2.4rem in the CSS)
+
+  function init() {
+    var wrap = document.querySelector('.pf-cv-get');
+    var frame = document.querySelector('.pf-cv-frame');
+    if (!wrap || !frame) return;
+    var btn = wrap.querySelector('.pf-btn');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var floating = false, queued = false, anim = null;
+    var landed = false;      // latch: once it has unfolded, it stays unfolded
+    var ro = null;
+    btn.setAttribute('aria-label', 'Take one to go');
+
+    function place() {
+      var r = frame.getBoundingClientRect();
+      btn.style.left = (r.right - SIZE - INSET) + 'px';
+      btn.style.top = Math.max(TOP, r.top + INSET) + 'px';
+    }
+
+    function swap(toFloat, animate) {
+      var from = btn.getBoundingClientRect();
+      if (anim) anim.cancel();
+      if (toFloat) {
+        wrap.style.height = btn.offsetHeight + 'px';   // hold the button's place
+        wrap.style.width = btn.offsetWidth + 'px';     // + hold its full width too, so its left edge can't drift
+      }
+      floating = toFloat;
+      if (!floating) landed = true;                               // it has reached its spot
+      wrap.classList.toggle('is-floating', floating);
+      if (floating) place();
+      else btn.style.left = btn.style.top = '';
+
+      if (!animate || reduced.matches || !btn.animate) return;
+      var to = btn.getBoundingClientRect();
+      var x = (from.left - to.left) + 'px', y = (from.top - to.top) + 'px';
+      anim = btn.animate(floating
+        ? [{ translate: x + ' ' + y }, { translate: '0px ' + y, offset: .6 }, { translate: '0px 0px' }]   // slide right, then rise
+        : [{ translate: x + ' ' + y }, { translate: x + ' 0px', offset: .4 }, { translate: '0px 0px' }],  // drop, then slide left
+        { duration: 650, easing: 'ease-in-out' });
+    }
+
+    function update(animate) {
+      queued = false;
+      if (landed) {                                               // never float again, stop listening
+        window.removeEventListener('scroll', queue);
+        window.removeEventListener('resize', queue);
+        if (ro) ro.disconnect();
+        return;
+      }
+      var height = floating ? wrap.offsetHeight : btn.offsetHeight;
+      var shouldFloat = wrap.getBoundingClientRect().top + height > window.innerHeight - 16;
+      if (shouldFloat !== floating) swap(shouldFloat, animate);
+      else if (floating) place();
+    }
+
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { update(true); });
+    }
+
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    if (window.ResizeObserver) {                                  // the CV loads late
+      ro = new ResizeObserver(queue);
+      ro.observe(document.body);
+    }
+    update(false);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

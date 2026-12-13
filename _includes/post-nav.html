@@ -1,54 +1,65 @@
 {%- comment -%}
   Previous / next project, in the same order as the home page:
   pinned posts first, then the rest (newest first), skipping hidden ones.
-  When there is no next project, the right-hand slot shows the About Me button.
+  Without a previous project the left card links to all projects,
+  without a next project the right card links to About Me.
 {%- endcomment -%}
 {% assign pf_pinned = site.posts | where: 'pin', 'true' %}
 {% assign pf_normal = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
 {% assign pf_ordered = pf_pinned | concat: pf_normal %}
 
-{% assign pf_found = false %}
-{% assign pf_idx = 0 %}
+{% assign pf_prev = nil %}
+{% assign pf_next = nil %}
 {% for p in pf_ordered %}
   {% if p.url == page.url %}
-    {% assign pf_found = true %}
-    {% assign pf_idx = forloop.index0 %}
+    {% if forloop.index0 > 0 %}
+      {% assign pf_prev_idx = forloop.index0 | minus: 1 %}
+      {% assign pf_prev = pf_ordered[pf_prev_idx] %}
+    {% endif %}
+    {% assign pf_next = pf_ordered[forloop.index] %}
     {% break %}
   {% endif %}
 {% endfor %}
 
-{% assign pf_prev = nil %}
-{% assign pf_next = nil %}
-{% if pf_found %}
-  {% if pf_idx > 0 %}
-    {% assign pf_prev_idx = pf_idx | minus: 1 %}
-    {% assign pf_prev = pf_ordered[pf_prev_idx] %}
-  {% endif %}
-  {% assign pf_next_idx = pf_idx | plus: 1 %}
-  {% assign pf_next = pf_ordered[pf_next_idx] %}
-{% endif %}
-
-<nav class="post-navigation d-flex justify-content-between align-items-center" aria-label="Project Navigation">
-  {% if pf_prev %}
-    <a href="{{ pf_prev.url | relative_url }}" class="btn btn-outline-primary" aria-label="Previous project">
-      <p>{{ pf_prev.title }}</p>
-    </a>
-  {% else %}
-    <div class="btn btn-outline-primary disabled" aria-label="Previous project">
-      <p>-</p>
-    </div>
-  {% endif %}
-
-  {% if pf_next %}
-    <a href="{{ pf_next.url | relative_url }}" class="btn btn-outline-primary" aria-label="Next project">
-      <p>{{ pf_next.title }}</p>
-    </a>
+<nav class="pf-nav" aria-label="Project navigation">
+  {% assign pf_sides = 'prev,next' | split: ',' %}
+  {% for side in pf_sides %}
+    {% if side == 'prev' %}
+      {% assign p = pf_prev %}
+      {% assign label = 'Previous project' %}
+      {% assign fallback_url = '/' %}
+      {% assign fallback_title = 'All projects' %}
     {% else %}
-    <a href="{{ '/about/' | relative_url }}" class="btn btn-outline-primary pf-nav-about" aria-label="Next">
-      <p>
-        <span class="pf-scramble"><span class="pf-sr">About Me</span><span aria-hidden="true"><span class="pf-word"><span class="pf-sc">A</span><span class="pf-sc">b</span><span class="pf-sc">o</span><span class="pf-sc">u</span><span class="pf-sc">t</span></span> <span class="pf-word"><span class="pf-sc">M</span><span class="pf-sc">e</span></span></span></span>
-        <i class="fas fa-arrow-right"></i>
-      </p>
+      {% assign p = pf_next %}
+      {% assign label = 'Next project' %}
+      {% assign fallback_url = '/about/' %}
+      {% assign fallback_title = 'About Me' %}
+    {% endif %}
+
+    {% assign url = fallback_url %}
+    {% assign title = fallback_title %}
+    {% assign src = '' %}
+    {% if p %}
+      {% assign url = p.url %}
+      {% assign title = p.title %}
+      {% if p.image %}
+        {% assign src = p.image.path | default: p.image %}
+        {% if p.media_subpath %}
+          {% unless src contains '://' %}
+            {% assign src = p.media_subpath | append: '/' | append: src | replace: '///', '/' | replace: '//', '/' %}
+          {% endunless %}
+        {% endif %}
+      {% endif %}
+    {% endif %}
+
+    <a class="pf-link pf-card pf-card-{{ side }}" href="{{ url | relative_url }}">
+      {% if src != '' %}<img src="{{ src | relative_url }}" alt="" loading="lazy">{% endif %}
+      <span class="pf-card-label">
+        {% if side == 'prev' %}<i class="fas fa-arrow-left" aria-hidden="true"></i>{% endif %}
+        {% if p %}{{ label }}{% elsif side == 'prev' %}Back to home{% else %}Next page{% endif %}
+        {% if side == 'next' %}<i class="fas fa-arrow-right" aria-hidden="true"></i>{% endif %}
+      </span>
+      <span class="pf-title">{{ title }}</span>
     </a>
-  {% endif %}
+  {% endfor %}
 </nav>

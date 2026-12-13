@@ -575,6 +575,11 @@ h1.hero.hero--left {
   translate: 0 -2px;
 }
 
+.has-tip:focus-visible {
+  outline: 1px solid var(--pf-neon);
+  outline-offset: 4px;
+}
+
 .pf-tip {
   position: fixed;
   left: 0;
@@ -1257,7 +1262,6 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 }
 
 #sidebar #avatar img {
-  filter: blur(0.3px);
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1364,68 +1368,6 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   opacity: 1;
 }
 
-/* About Me button in the project nav */
-.post-navigation a.btn.btn-outline-primary.pf-nav-about {
-  align-self: stretch;
-  text-decoration: none;
-  color: var(--pf-neon);
-  background: transparent;
-  border-radius: 0px .6rem .6rem 0px;
-  transition: background-color .3s, box-shadow .4s, color .2s;
-}
-
-/* border + outline in every state (the theme's blue is !important, so each state needs its own selector) */
-.post-navigation a.btn.btn-outline-primary.pf-nav-about,
-.post-navigation a.btn.btn-outline-primary.pf-nav-about:hover,
-.post-navigation a.btn.btn-outline-primary.pf-nav-about:focus,
-.post-navigation a.btn.btn-outline-primary.pf-nav-about:focus-visible,
-.post-navigation a.btn.btn-outline-primary.pf-nav-about:active,
-.post-navigation a.btn.btn-outline-primary.pf-nav-about:visited {
-  border-color: var(--pf-neon) !important;
-  outline: 0 !important;
-}
-/* hover: filled neon with a glow */
-.post-navigation a.btn.btn-outline-primary.pf-nav-about:hover,
-.post-navigation a.btn.btn-outline-primary.pf-nav-about:focus-visible {
-  background-color: rgba(228, 161, 73, .35);
-  box-shadow: 0 0 .8rem rgba(240, 152, 37, .4);
-}
-
-.post-navigation a.btn.btn-outline-primary:not(.pf-nav-about),
-.post-navigation a.btn.btn-outline-primary:not(.pf-nav-about):focus,
-.post-navigation a.btn.btn-outline-primary:not(.pf-nav-about):active {
-  border-color: var(--pf-neon) !important;
-  color: var(--pf-neon);
-}
-
-.post-navigation a.btn.btn-outline-primary:not(.pf-nav-about):hover,
-.post-navigation a.btn.btn-outline-primary:not(.pf-nav-about):focus-visible,
-.post-navigation a.btn.btn-outline-primary:not(.pf-nav-about):active {
-  background-color: rgba(228, 161, 73, .1) !important;
-  border-color: var(--pf-neon) !important;
-}
-/* stacked layout (image under the title): space goes BELOW the divider */
-@media (max-width: 61.99rem) {
-  .pf-ledger .pf-work + .pf-work::before {
-    margin-bottom: 2.5rem;           /* space between the divider and the project under it */
-  }
-}
-
-#topbar-wrapper #topbar-title {
-  position: relative;
-  font: 700 1.55rem/1.1 var(--pf-display);
-  letter-spacing: -.01em;
-}
-
-#topbar-wrapper #topbar-title::after {
-  content: "Technical Artist";
-  display: block;
-  margin-top: .15rem;
-  font: 500 .62rem/1.2 var(--pf-mono);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--text-muted-color);
-}
 
 /* ---------- bent image strip (paste at the end of jekyll-theme-chirpy.scss) ---------- */
 .pf-bend {
@@ -2116,4 +2058,282 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 @keyframes pf-cv-reveal {
   from { clip-path: inset(0 -3rem 100% -3rem); }
   to   { clip-path: inset(0 -3rem -3rem -3rem); }
+}
+
+/* ---------- language box (bottom right) ---------- */
+.pf-lang {
+  position: fixed;
+  inset: auto 1.5rem 1.5rem auto;
+  z-index: 1000;                 /* above the cat and back-to-top */
+  width: max-content;
+  max-width: calc(100vw - 3rem);
+  margin: 0;
+  padding: 1rem;
+  border: 2px solid var(--pf-neon);
+  border-radius: 3px;
+  background: var(--pf-noise-soft) 0 0 / 260px 260px, var(--pf-panel);
+  color: var(--pf-paper);
+  box-shadow: 0 12px 32px rgb(0 0 0 / .45);
+}
+
+.pf-lang-title {
+  margin: 0 0 .75rem;
+  font: 700 1.1rem/1.1 var(--pf-display);
+  color: var(--pf-paper);
+}
+
+.pf-lang-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.pf-lang .pf-btn {
+  padding: .6rem .9rem;
+  border: 1px solid var(--pf-ring);
+  background: transparent;
+  color: var(--pf-paper);
+  font-size: .85rem;
+  text-decoration: none;
+}
+
+.pf-lang .pf-btn:hover,
+.pf-lang .pf-btn:focus-visible,
+.pf-lang .pf-btn:active {
+  border-color: var(--pf-neon);
+  color: #fff;
+  box-shadow: none;
+  filter: none;
+}
+.pf-lang svg {
+  flex: none;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-lang { animation: pf-lang-in .4s var(--pf-ease) both; }
+}
+
+@keyframes pf-lang-in {
+  from { opacity: 0; translate: 0 1rem; }
+}
+
+.pf-flag svg { display: block; }
+.pf-flag .pf-flag-en,
+html[data-pf-lang="en"] .pf-flag .pf-flag-sv { display: none; }
+html[data-pf-lang="en"] .pf-flag .pf-flag-en { display: block; }
+
+
+/* ---------- sword-slash outline on the language box ---------- */
+@property --pf-slash {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.pf-lang {
+  border-color: var(--pf-ring);      /* dim track under the slash */
+}
+
+.pf-lang::before {
+  content: "";
+  position: absolute;
+  inset: -2px;                       /* sits exactly on the border */
+  padding: 2px;                      /* thickness of the slash */
+  border-radius: 3px;
+  pointer-events: none;
+    background: conic-gradient(from var(--pf-slash),
+    transparent 0deg,
+    var(--pf-neon) 150deg,
+    transparent 170deg,
+    transparent 180deg,
+    var(--pf-neon) 330deg,
+    transparent 350deg);
+  /* cut out the middle so only the outline shows */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-lang::before {
+    animation: pf-slash 3.5s linear infinite;
+  }
+}
+@keyframes pf-slash {
+  to { --pf-slash: 360deg; }
+}
+
+
+/* ---------- stop/play button beside the typewriter ---------- */
+.pf-typer {
+  position: relative;
+  width: fit-content;
+}
+
+.pf-typer-toggle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;                 /* just left of the text, without pushing it */
+  width: 1.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: .8rem;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+
+.pf-typer:hover .pf-typer-toggle,
+.pf-typer-toggle:focus-visible,
+.pf-typer.is-stopped .pf-typer-toggle { opacity: 1; }
+
+.pf-typer.is-stopped .pf-cursor { display: none; }
+
+@media (hover: none) {
+  .pf-typer-toggle { opacity: .6; }   /* touch screens can't hover */
+}
+
+
+/* ---------- project navigation cards ---------- */
+.pf-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.pf-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: .4rem;
+  min-height: 9cm;
+  padding: 1rem 1.25rem;
+  border-radius: 3px;
+  background: var(--pf-noise-soft) 0 0 / 260px 260px, var(--pf-panel);
+  box-shadow: 0 0 0 2px var(--pf-ring);
+  text-decoration: none;
+  transition: box-shadow .2s;
+}
+
+.pf-card-next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.pf-card img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .35;
+  transition: opacity .3s;
+}
+
+.pf-card-label {
+  font: 500 .75rem/1.2 var(--pf-mono);
+  color: var(--pf-paper);
+}
+
+.pf-nav .pf-title {
+  font-size: clamp(1.1rem, .9rem + 1vw, 1.6rem);
+}
+
+.pf-card:hover,
+.pf-card:focus-visible {
+  box-shadow: 0 0 0 2px var(--pf-neon);
+}
+
+.pf-card:hover img,
+.pf-card:focus-visible img { opacity: .55; }
+
+@media (max-width: 35rem) {
+  .pf-nav { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* ---------- floating CV download button ---------- */
+.pf-cv-get {
+  vertical-align: top;
+
+  /* how far left the settled button sits; set to the measured value below */
+  --settle-shift: 1.4rem;
+  margin-left: calc(var(--settle-shift) * -1);
+
+  --unfold-dur: 1.1s;
+  --unfold-ease: cubic-bezier(.65, 0, .25, 1);
+  --fold-dur: .4s;
+  --fold-ease: cubic-bezier(.4, 0, .2, 1);
+  --label-w: 8rem;
+}
+
+/* Unfolded state */
+.pf-cv-get .pf-btn {
+  box-sizing: border-box;
+  justify-content: center;
+  white-space: nowrap;
+  height: 2.4rem;
+  transition:
+    min-width var(--unfold-dur) var(--unfold-ease),
+    padding var(--unfold-dur) var(--unfold-ease),
+    gap var(--unfold-dur) var(--unfold-ease),
+    box-shadow .4s ease,
+    scale .12s ease;
+}
+
+.pf-cv-get .pf-btn .pf-scramble {
+  display: inline-block;
+  overflow: hidden;
+  max-width: var(--label-w);
+  clip-path: inset(0 0 0 0);
+  vertical-align: top;
+  transition:
+    max-width var(--unfold-dur) var(--unfold-ease),
+    /* text reveals slightly after the button starts widening */
+    clip-path calc(var(--unfold-dur) * .85) var(--unfold-ease) calc(var(--unfold-dur) * .15);
+}
+
+/* Folded state */
+.pf-cv-get.is-floating .pf-btn {
+  position: fixed;
+  z-index: 20;
+  min-width: 2.4rem;
+  gap: 0;
+  padding: 0;
+  transition:
+    min-width var(--fold-dur) var(--fold-ease),
+    padding var(--fold-dur) var(--fold-ease),
+    gap var(--fold-dur) var(--fold-ease),
+    box-shadow .4s ease,
+    scale .12s ease;
+}
+
+.pf-cv-get.is-floating .pf-btn .pf-scramble {
+  max-width: 0;
+  clip-path: inset(0 100% 0 0);
+  transition:
+    max-width var(--fold-dur) var(--fold-ease),
+    clip-path var(--fold-dur) var(--fold-ease);
+}
+
+.pf-cv-get.is-floating .pf-cv-pop { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-cv-get .pf-btn,
+  .pf-cv-get .pf-btn .pf-scramble,
+  .pf-cv-get.is-floating .pf-btn,
+  .pf-cv-get.is-floating .pf-btn .pf-scramble {
+    transition: none !important;
+  }
 }
