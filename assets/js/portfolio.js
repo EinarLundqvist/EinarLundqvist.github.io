@@ -331,7 +331,7 @@
   var TICK = 100;                       // ms per animation step
   var GLYPHS = '.:-=+*#%@01/\\|<>'.split('');
   var SHIVER_MS = 900, BAND = 2, SAY_MS = 2700, HOLD = SAY_MS - SHIVER_MS;
-  var LINES = ['I need shell texturing', 'Planning my revenge on Schrödinger', '"I hate mondays"', 'I hate water! Especially wet water!', '"Fear me, if you dare!"'];
+  var LINES = ['I need shell texturing', 'Planning my revenge on Schrödinger', '"I hate mondays"'];
 
   var BODY = [
     ' ／l、',

@@ -2,7 +2,7 @@
 title: Project Four
 date: 2024-10-01 12:00:00 +0100
 image:
-   path: /assets/img/work-4.png
+   path: /assets/img/work-placeholder.png
    alt: Project Four
 ---
 

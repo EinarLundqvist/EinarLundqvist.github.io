@@ -939,20 +939,22 @@ h1.hero.hero--left {
 }
 
 
-/* block-shade divider, plain text so the ASCII work can reuse it later */
-.pf-ledger .pf-work + .pf-work::before {
-  content: "░░▒▒▓▓▒░░▒▓▒░▓▒░░▓▓▒░▒▓░░▒▒▓░▒░▓▒▓░░▒░▓▒▒░▓░▒▓▒░░▓▒▓▒░▒▓░░▒▒▓▒░▓░▒▒░▓▓▒░░▒▓▒░▒░▓▒▓░░▒▒░▓▒░▒▓▒░▓░░▒▓▓▒░░▒▓▒░▒▓░▒▒▓░░▒▓▒";
+.pf-ledger article.pf-work + article.pf-work::before {
+  content: "░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░";  /* light blocks */
   display: block;
+  height: 12px;
   margin-bottom: var(--pf-gap);
   overflow: hidden;
   white-space: nowrap;
-  font: 12px/1 var(--pf-mono);
+  text-align: center;
+  font: 12px/12px var(--pf-mono);
   color: var(--pf-ring);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
+  color: #6e6e6e;
 }
 
-/* =====================================================================
-   B. LEDGER (compact): image + spec sheet, sides alternate
-   ===================================================================== */
+
 .pf-ledger {
   --pf-gap: clamp(1.25rem, 3vw, 2rem);
   gap: var(--pf-gap);
@@ -963,7 +965,7 @@ h1.hero.hero--left {
   gap: .9rem;
 }
 
-/* flatter image to match the tighter rows */
+
 .pf-ledger .pf-shot {
   aspect-ratio: 16 / 9;
 }
@@ -979,7 +981,7 @@ h1.hero.hero--left {
   font-size: clamp(1.3rem, 1rem + 1.2vw, 1.9rem);
 }
 
-/* viewfinder corner marks on hover (from the Mosaic layout) */
+
 .pf-ledger .pf-shot::after {
   --c: var(--pf-neon);
   --l: 1.1rem;
@@ -1064,7 +1066,7 @@ h1.hero.hero--left {
 .pf-desc .pf-year {
   margin-left: .5em;
   color: var(--label-color);
-  white-space: nowrap;   /* keeps "2026" from breaking onto its own line */
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1077,7 +1079,7 @@ h1.hero.hero--left {
   }
 }
 
-/* contact links + social buttons: gray */
+
 #access-contact a {
   color: var(--text-muted-color) !important;
   transition: color .25s;
@@ -1130,7 +1132,7 @@ h1.hero.hero--left {
   position: fixed;
   right: 2rem;
   bottom: 1.5rem;
-  z-index: 1;               // was -1: behind the page, so clicks never reached it
+  z-index: 1;
   margin: 0;
   padding: 0;
   border: 0;
@@ -1140,14 +1142,14 @@ h1.hero.hero--left {
   white-space: pre;
   color: var(--text-muted-color);
   opacity: .5;
-  pointer-events: auto;     // was fill
-  user-select: text;        // was none, so the characters can be copied
+  pointer-events: auto;
+  user-select: text;
   cursor: pointer;
   transition: opacity .3s;
 }
 .pf-cat.is-fx { opacity: 1; }
 
-// rows the shiver has passed turn neon
+
 .pf-cat em.lit {
   font-style: normal;
   color: var(--pf-neon);
@@ -1163,7 +1165,7 @@ h1.hero.hero--left {
 .pf-cat .w1 { width: 1ch; }
 .pf-cat .w2 { width: 2ch; }
 
-// speech bubble
+
 .pf-cat-say {
   position: fixed;
   z-index: 2;
@@ -1185,9 +1187,6 @@ h1.hero.hero--left {
   .pf-cat, .pf-cat-say { display: none; }
 }
 
-
-
-/* link hover: neon text and underline */
 a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover,
 a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   color: var(--pf-neon) !important;
@@ -1210,41 +1209,39 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 
 .pf-cv-pop {
   position: absolute;
-  bottom: 100%;             /* sits above the button */
+  bottom: 100%;
   left: 50%;
-  translate: -54.5% 0;   /* was -50% 0 */
+  translate: -54.5% 0;
   z-index: 5;
   width: 11rem;
-  padding: 1.5rem 1rem 0;   /* room for the tilted corners */
+  padding: 1.5rem 1rem 0;
   overflow: hidden;
   pointer-events: none;
 }
 
 .pf-cv-pop > span {
   display: block;
-  aspect-ratio: 210 / 297;  /* A4 page */
+  aspect-ratio: 210 / 297;
   background: top center / cover no-repeat;
   border: 2px dashed var(--pf-neon);
   border-radius: .2rem;
   transform-origin: 50% 100%;
-  translate: 0 110%;        /* closed: hidden behind the button's top edge */
+  translate: 0 110%;
   transition: translate .5s var(--pf-ease), rotate .5s var(--pf-ease);
 }
 
 .pf-cv-wrap:hover .pf-cv-pop > span,
 .pf-cv-wrap:has(.pf-btn:focus-visible) .pf-cv-pop > span {
-  translate: 0 40%;         /* open: lower number = slides out further */
+  translate: 0 40%;
   rotate: 5deg;
 }
 
-/* pulled-out CV stays open and is clickable */
 .pf-cv-wrap:hover .pf-cv-pop > span,
 .pf-cv-wrap:has(.pf-btn:focus-visible) .pf-cv-pop > span {
   pointer-events: auto;
   cursor: pointer;
 }
 
-/* no link underline around the picture */
 .content a.pf-cv-pop,
 .content a.pf-cv-pop:hover {
   border: 0 !important;
@@ -1256,7 +1253,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   width: 9rem;
   height: 9rem;
   border-radius: 50% !important;
-  box-shadow: none !important;      /* removes the theme's ring or glow */
+  box-shadow: none !important;
   overflow: hidden;
   background-color: #00000028;
 }
@@ -1271,11 +1268,11 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 
 #sidebar #avatar img,
 #sidebar #avatar:hover img {
-  transform: none !important;   /* removes the theme's larger zoom */
+  transform: none !important;
 }
 
 #sidebar #avatar:hover img {
-  scale: 1.05 !important;       /* 5% zoom */
+  scale: 1.05 !important;
 }
 
 .pf-shot video {
@@ -1292,7 +1289,6 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   scale: 1.02;
 }
 
-/* no zoom on project previews */
 .pf-work .pf-link:hover .pf-shot img,
 .pf-work .pf-link:focus-visible .pf-shot img,
 .pf-work .pf-link:hover .pf-shot video,
@@ -1301,7 +1297,6 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 }
 
 
-/* video at the top of a post */
 .pf-post-video {
   display: block;
   width: 100%;
@@ -1311,7 +1306,6 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 }
 
 
-/* video arrows and dots */
 .pf-carousel { position: relative; }
 
 .pf-arrow {
@@ -1369,11 +1363,10 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 }
 
 
-/* ---------- bent image strip (paste at the end of jekyll-theme-chirpy.scss) ---------- */
 .pf-bend {
   position: relative;
-  z-index: 2;                  /* above the ascii cat (z-index 1), so images scroll over it */
-  margin: 0;                   /* width, left offset and top gap are set by JS */
+  z-index: 2;
+  margin: 0;
   max-width: none;
   opacity: 0;
   transition: opacity .6s var(--pf-ease);
@@ -1384,12 +1377,12 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 .pf-bend-canvas {
   display: block;
   width: 100%;
-  aspect-ratio: 3.4 / 1;       /* reference was 2.7 / 1; larger number = shorter, smaller strip */
+  aspect-ratio: 3.4 / 1;
   cursor: default;
-  touch-action: pan-y;         /* vertical page scroll still works on touch */
+  touch-action: pan-y;
   user-select: none;
 
-  &.is-over { cursor: grab; }      /* only while hovering an image */
+  &.is-over { cursor: grab; }
   &.is-drag { cursor: grabbing; }
 }
 
@@ -1399,12 +1392,12 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   .pf-bend-canvas { aspect-ratio: 2.1 / 1; }
 }
 
-/* ---------- About Me button: less space under the project list ---------- */
+
 .pf-home-cta {
   position: relative;
-  z-index: 3;                  /* always above the strip's canvas, so the button stays clickable */
-  margin: 1.5rem 0 0;          /* was 3rem 0 1rem */
-  justify-content: flex-start; /* was center: button now sits on the left */
+  z-index: 3;
+  margin: 1.5rem 0 0; 
+  justify-content: flex-start;
 }
 
 @media (max-width: 1199px) {
@@ -1416,13 +1409,13 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   .pf-bend { display: none; }
 }
 
-/* ---------- bent image strip (paste at the end of jekyll-theme-chirpy.scss) ---------- */
+
 .pf-bend {
   position: relative;
-  z-index: 2;                  /* above the ascii cat (z-index 1), so images scroll over it */
-  margin: 0;                   /* width, left offset and top gap are set by JS */
+  z-index: 2;
+  margin: 0;
   max-width: none;
-  contain: layout paint;       /* keeps the per-frame repaint from invalidating the rest of the page */
+  contain: layout paint;
   opacity: 0;
   transition: opacity .6s var(--pf-ease);
 
@@ -1432,12 +1425,12 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 .pf-bend-canvas {
   display: block;
   width: 100%;
-  aspect-ratio: 3.4 / 1;       /* reference was 2.7 / 1; larger number = shorter, smaller strip */
+  aspect-ratio: 3.4 / 1;
   cursor: default;
-  touch-action: pan-y;         /* vertical page scroll still works on touch */
+  touch-action: pan-y;      
   user-select: none;
 
-  &.is-over { cursor: grab; }      /* only while hovering an image */
+  &.is-over { cursor: grab; }     
   &.is-drag { cursor: grabbing; }
 }
 
@@ -1447,15 +1440,13 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   .pf-bend-canvas { aspect-ratio: 2.1 / 1; }
 }
 
-/* ---------- About Me button: less space under the project list ---------- */
 .pf-home-cta {
   position: relative;
-  z-index: 3;                  /* always above the strip's canvas, so the button stays clickable */
-  margin: 1.5rem 0 0;          /* was 3rem 0 1rem */
-  justify-content: flex-start; /* was center: button now sits on the left */
+  z-index: 3;                 
+  margin: 1.5rem 0 0;          
+  justify-content: flex-start; 
 }
-
-/* ---------- hide the strip on narrower screens (same 991px breakpoint as the ascii cat) ---------- */
+  
 @media (max-width: 991px) {
   .pf-bend { display: none; }
 }
@@ -1880,7 +1871,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 
 .pf-ledger .pf-work.pf-work-head::before,
 .pf-ledger .pf-work.pf-work-head::after {
-  content: "░░▒▒▓▓▒░░▒▓▒░▓▒░░▓▓▒░▒▓░░▒▒▓░▒░▓▒▓░░▒░▓▒▒░▓░▒▓▒░░▓▒▓▒░▒▓░░▒▒▓▒░▓░▒▒░▓▓▒░░▒▓▒░▒░▓▒▓░░▒▒░▓▒░▒▓▒░▓░░▒▓▓▒░░▒▓▒";
+  content: "░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░";
   flex: 1;
   min-width: 0;
   margin: 0;
@@ -1888,11 +1879,6 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   white-space: nowrap;
   font: 12px/1 var(--pf-mono);
   color: var(--pf-ring);
-}
-
-/* no second divider under the title */
-.pf-ledger .pf-work.pf-work-head + .pf-work::before {
-  content: none;
 }
 
 .pf-work-head h2 {
@@ -1987,7 +1973,6 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
     display: block;
     width: 100%;
     height: auto;
-    margin-bottom: 1.5rem;
   }
 
   canvas:last-child { margin-bottom: 0; }
@@ -2216,7 +2201,7 @@ html[data-pf-lang="en"] .pf-flag .pf-flag-en { display: block; }
   justify-content: flex-end;
   align-items: flex-start;
   gap: .4rem;
-  min-height: 9cm;
+  min-height: 5cm;
   padding: 1rem 1.25rem;
   border-radius: 3px;
   background: var(--pf-noise-soft) 0 0 / 260px 260px, var(--pf-panel);
@@ -2336,4 +2321,70 @@ html[data-pf-lang="en"] .pf-flag .pf-flag-en { display: block; }
   .pf-cv-get.is-floating .pf-btn .pf-scramble {
     transition: none !important;
   }
+}
+
+.pf-cv-frame.is-ready #pf-cv-view {
+  aspect-ratio: auto;
+  margin-bottom: 0;
+}
+
+/* no fold animation while the page is loading */
+.pf-cv-get:not(.is-animated) .pf-btn,
+.pf-cv-get:not(.is-animated) .pf-btn .pf-scramble {
+  transition: none !important;
+}
+
+
+/* hide the CV title */
+h1:has(~ .content .pf-cv) {
+  display: none !important;
+}
+
+/* ---------- CV disclaimer ---------- */
+.content p.pf-cv-note {
+  max-width: calc(760px - 28px);
+  margin: 0 auto 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--pf-ring);
+  font: 500 .72rem/1.7 var(--pf-mono);
+  color: var(--text-muted-color);
+}
+
+.pf-cv-note strong {
+  font-weight: 1000;
+}
+ 
+.pf-cv-note .pf-neon {
+  color: var(--pf-neon);
+}
+
+.pf-cv-get {
+  --settle-shift: 0px;
+}
+
+.content p.pf-cv-note {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.content p.pf-cv-note::before {
+  content: "░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░";
+  display: block;
+  height: 12px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+  font: 12px/12px var(--pf-mono);
+  color: #6e6e6e;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
+}
+
+.pf-lang.is-leaving { will-change: translate, scale, rotate, opacity; }
+.pf-lang.is-leaving::before { animation-play-state: paused; }
+
+/* use the sidebar name's font everywhere the display font was used */
+:root {
+  --pf-display: var(--bs-body-font-family);
 }

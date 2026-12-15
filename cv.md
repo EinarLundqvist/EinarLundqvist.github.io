@@ -9,7 +9,7 @@ permalink: /cv/
 </div>
 <p class="pf-cv-actions"><span class="pf-cv-wrap pf-cv-get"><a class="pf-btn" href="{{ '/assets/Einar Lundqvist CV.pdf' | relative_url }}" download>Take one to go <i class="fas fa-download"></i></a><a class="pf-cv-pop" href="{{ '/assets/Einar Lundqvist CV.pdf' | relative_url }}" download tabindex="-1" aria-hidden="true"><span style="background-image:url('{{ '/assets/img/cvpreview.png' | relative_url }}')"></span></a></span></p>
 </div>
-<p>As per the agreement between the Game Industry and The Game Assembly's internship program, neither student nor company may be in contact with one another regarding internships before  15/04/2027. Any internship offers can be made on April 27th, at the earliest.</p>
+<p class="pf-cv-note">Enligt överenskommelsen mellan <strong>spelbranschen</strong> och <strong>The Game Assemblys</strong> praktikprogram får varken student eller företag ha kontakt med varandra angående praktik före 15 april 2027.<span class="pf-neon"> Eventuella praktikerbjudanden kan ges tidigast den 27 april.</span></p>
 {% include pf-bend.html %}
 <script type="module">
   import * as pdfjs from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
@@ -55,4 +55,12 @@ permalink: /cv/
     box.textContent = window.pfT ? window.pfT('CV:t kunde inte visas. Ladda ner det istället.') : 'CV:t kunde inte visas. Ladda ner det istället.';
   }
   box.parentElement.classList.add('is-ready');
+</script>
+
+<script>
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.querySelector('.pf-cv-get')?.classList.add('is-animated');
+    }, 300);
+  });
 </script>

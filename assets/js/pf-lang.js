@@ -24,7 +24,9 @@
       'The other four hours of the school day go to individual procedural and tech art work.',
     'Planerad praktikperiod September 2027 – April 2028.':
       '<strong>Planned internship period: September 2027 – April 2028.</strong>',
-    'Softwares:': 'Software:'
+    'Softwares:': 'Software:',
+    'Enligt överenskommelsen mellan spelbranschen och The Game Assemblys praktikprogram får varken student eller företag ha kontakt med varandra angående praktik före 15 april 2027. Eventuella praktikerbjudanden kan ges tidigast den 27 april.':
+      'As per the agreement between the <strong>Game Industry</strong> and <strong>The Game Assembly\'s</strong> internship program, neither student nor company may be in contact with one another regarding internships before 15/04/2027. <span class="pf-neon">Any internship offers can be made on April 27th, at the earliest.</span>'
   };
 
   /* software tooltips */
@@ -119,6 +121,51 @@
     });
   }
 
+  
+  function dismiss(box, done) {
+    if (!box.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      box.remove();
+      done();
+      return;
+    }
+    box.style.pointerEvents = 'none';   // no double clicks mid-flight
+    box.classList.add('is-leaving');
+
+    var flag = document.querySelector('#sidebar .pf-flag');
+    var b = box.getBoundingClientRect();
+    var f = flag && flag.getBoundingClientRect();
+    var visible = f && f.width && f.right > 0 && f.left < innerWidth && f.bottom > 0 && f.top < innerHeight;
+
+    // distance from the box's center to the flag's center
+    var x = visible ? f.left + f.width / 2 - (b.left + b.width / 2) : 0;
+    var y = visible ? f.top + f.height / 2 - (b.top + b.height / 2) : 12;
+    var end = visible ? f.width / b.width : .96;
+    var lift = visible ? 120 : 0;
+
+    var frames = [];
+    for (var i = 0; i <= 60; i++) {
+      var t = i / 60;
+      var e = t * t * t * (t * (t * 6 - 15) + 10);   // very soft start and landing
+      var px = 2 * (1 - e) * e * (x * .5) + e * e * x;
+      var py = 2 * (1 - e) * e * (y * .5 - lift) + e * e * y;
+      var swell = 1 + .06 * Math.sin(Math.PI * Math.min(t / .35, 1));
+      frames.push({
+        offset: t,
+        translate: px + 'px ' + py + 'px',
+        scale: Math.pow(end, e) * swell,
+        rotate: (visible ? -8 * Math.sin(Math.PI * e) : 0) + 'deg',
+        opacity: visible ? Math.min(1, (1 - t) / .12) : 1 - t
+      });
+    }
+
+      box.animate(frames, { duration: 1000, fill: 'forwards' }).onfinish = function () {
+      box.remove();
+      if (!visible) { done(); return; }
+      flag.animate([{ scale: 1 }, { scale: 1.15 }, { scale: 1 }],
+        { duration: 300, easing: 'ease-in-out' }).onfinish = done;
+    };
+  }
+
   function ask() {
     var box = document.createElement('dialog');
     box.className = 'pf-lang';
@@ -136,8 +183,10 @@
       if (!choice) return;
       e.preventDefault();
       var picked = choice.dataset.lang;
-      if (picked === 'sv') { save(picked); box.remove(); return; }
-      change(picked);
+      dismiss(box, function () {
+        if (picked === 'sv') save(picked);
+        else change(picked);
+      });
     });
 
     document.body.appendChild(box);
