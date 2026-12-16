@@ -175,6 +175,15 @@
     document.querySelectorAll('.pf-title').forEach(function (t) {
       setup(t, t.closest('.pf-link') || t);
     });
+    document.querySelectorAll('.has-tip').forEach(function (el) {
+      // find whichever element holds the name itself
+      var holder = [el].concat(Array.from(el.querySelectorAll('*'))).find(function (node) {
+        return Array.from(node.childNodes).some(function (c) {
+          return c.nodeType === 3 && c.textContent.trim();
+        });
+      });
+      if (holder) setup(holder, el);
+    });
 
     // all other text links
     var LINKS = '.content a, #panel-wrapper a, footer a, #breadcrumb a';

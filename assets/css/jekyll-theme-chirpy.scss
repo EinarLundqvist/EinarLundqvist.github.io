@@ -95,7 +95,7 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: .1;
+  opacity: .065;
   background: var(--pf-noise) 0 0 / 260px 260px;
 }
 
@@ -564,11 +564,6 @@ h1.hero.hero--left {
   text-decoration-color: currentcolor;
 }
 
-.has-tip:hover .pf-ico,
-.has-tip:focus-visible .pf-ico {
-  translate: 0 -2px;
-}
-
 .has-tip:focus-visible {
   outline: 1px solid var(--pf-neon);
   outline-offset: 4px;
@@ -877,19 +872,16 @@ h1.hero.hero--left {
 }
 
 .pf-shot .preview-img {
+  display: block;
   width: 100%;
   height: 100%;
   border-radius: 0 !important;
   background: none !important;
   aspect-ratio: auto;
+  margin: 0;
 }
 
-.pf-work .pf-link:hover .pf-shot img,
-.pf-work .pf-link:focus-visible .pf-shot img {
-  scale: 1.02;
-}
 
-/* empty layer reserved for the future ASCII effect (canvas / <pre> goes in here) */
 .pf-ascii {
   position: absolute;
   inset: 0;
@@ -1276,6 +1268,8 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   object-fit: cover;
   border-radius: .1rem;
   transition: scale .6s var(--pf-ease);
+  margin: 0;
+  padding: 0;
 }
 
 .pf-work .pf-link:hover .pf-shot video,
@@ -1757,6 +1751,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   font: 12px/1 var(--pf-mono);
   color: var(--pf-ring);
 }
+
 
 .pf-work-head h2 {
   flex: none;
@@ -2248,11 +2243,6 @@ h1:has(~ .content .pf-cv) {
 .pf-lang.is-leaving { will-change: translate, scale, rotate, opacity; }
 .pf-lang.is-leaving::before { animation-play-state: paused; }
 
-/* use the sidebar name's font everywhere the display font was used */
-:root {
-  --pf-display: var(--bs-body-font-family);
-}
-
 
 .pf-cv-pop > span,
 #sidebar .cv-item .cv-peek img {
@@ -2271,10 +2261,289 @@ h1:has(~ .content .pf-cv) {
 }
 
 #sidebar .cv-item .cv-peek img {
-  transition: border-color .25s;
+  transition: translate .5s var(--pf-ease), rotate .5s var(--pf-ease), border-color .25s;
 }
 
 .pf-cv-wrap .pf-cv-pop:hover > span,
 #sidebar .cv-item .cv-peek:hover img {
   border-color: var(--pf-neon);
+}
+
+.pf-cv-get {
+  --label-w: 12rem;   /* was 8rem */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-cv-frame.is-ready::after { content: none; }
+
+  .pf-cv-frame.is-ready #pf-cv-view {
+    animation: pf-place .7s cubic-bezier(.2, .7, .2, 1) both;
+  }
+
+  .pf-cv-frame.is-ready #pf-cv-view canvas {
+    animation: pf-place-shadow .7s cubic-bezier(.2, .7, .2, 1) both;
+  }
+}
+
+@keyframes pf-place {
+  from { opacity: 0; translate: 1rem 3rem; rotate: -2.2deg; scale: 1.06; }
+  35%  { opacity: 1; }
+  to   { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
+}
+
+@keyframes pf-place-shadow {
+  from { box-shadow: 0 30px 50px rgb(0 0 0 / .35), 0 60px 100px rgb(0 0 0 / .45); }
+  to   { box-shadow: 0 2px 4px rgb(0 0 0 / .15), 0 12px 32px rgb(0 0 0 / .25); }
+}
+
+.has-tip .pf-sc {
+  transition: color .2s;
+}
+
+.has-tip .pf-sc.is-lit {
+  color: var(--code-color);
+}
+
+/* solid underline that survives the decipher effect */
+.has-tip {
+  text-decoration: none;
+}
+
+.has-tip .pf-scramble {
+  border-bottom: 2px dotted rgb(170 186 197 / .35);
+  padding-bottom: 2px;
+  transition: border-color .2s;
+}
+
+.has-tip:hover .pf-scramble,
+.has-tip:focus-visible .pf-scramble {
+  border-bottom-color: currentcolor;
+}
+.pf-works.pf-ledger {
+  margin-top: 4rem;
+}
+
+/* "Technical Artist" under the top bar title on mobile */
+@media (max-width: 849px) {
+  #topbar-title {
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  #topbar-title::after {
+    content: "Technical Artist";
+    display: block;
+    font: 500 .7rem/1.2 var(--pf-mono);
+    letter-spacing: .08em;
+    color: var(--pf-neon);
+  }
+  .pf-typer-toggle {
+    display: none;
+  }
+
+  h1.hero:has(~ .content .pf-typer),
+  h1.hero.hero--left {
+    text-align: center !important;
+  }
+    #topbar-title {
+    font-size: 0;      /* hides "About" */
+  }
+
+  #topbar-title::before {
+    content: "Einar Lundqvist";
+    display: block;
+    font-size: 1.1rem;
+  }
+}
+
+
+/* home page intro */
+.content.pf-intro {
+  margin: clamp(2rem, 6vw, 4.5rem) 0 clamp(3rem, 7vw, 5rem);
+  text-align: center;
+}
+
+.content .pf-intro-title {
+  margin: 0 0 .5rem;
+  font: 700 clamp(2rem, 1.3rem + 3vw, 3.2rem)/1.1 var(--pf-display);
+  letter-spacing: -.01em;
+  color: var(--pf-paper);
+}
+
+.content .pf-intro-sub {
+  margin: 0 0 1.5rem;
+  font: 500 1.05rem/1.5 var(--pf-mono);
+  color: var(--text-muted-color);
+}
+
+.content .pf-intro-tag {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .6rem;
+  margin: 0;
+  font: 500 .85rem/1.4 var(--pf-mono);
+  color: var(--pf-neon);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--pf-neon);
+    box-shadow: 0 0 .5rem var(--pf-neon);
+  }
+}
+
+#sidebar .pf-side-tag {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  margin: 0;              
+  font: 500 .72rem/1.5 var(--pf-mono);
+  text-align: left;
+  color: var(--pf-neon);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: .45rem;
+    height: .45rem;
+    margin-top: .3rem;
+    border-radius: 50%;
+    background: var(--pf-neon);
+    box-shadow: 0 0 .5rem var(--pf-neon);
+  }
+}
+
+/* pull the focus line up under "Technical Artist" */
+#sidebar .site-subtitle {
+  margin-bottom: 0 !important;
+  padding-bottom: 0;
+  min-height: 0;
+  height: auto;
+}
+
+#sidebar .pf-side-tag {
+  margin-top: .35rem;
+}
+/* softer focus line */
+#sidebar .pf-side-tag {
+  color: var(--text-muted-color);
+}
+
+#sidebar .pf-side-tag::before {
+  background: var(--pf-neon);
+  box-shadow: none;
+  opacity: .8;
+}
+
+
+
+#sidebar .site-subtitle,
+#sidebar .pf-side-tag {
+  margin: 0 !important;
+  padding-left: .75rem;
+  border-left: 2px solid var(--pf-neon);
+  text-align: left;
+}
+
+#sidebar .pf-side-tag {
+  display: block;
+  padding-top: .35rem;
+  &::before { content: none; }
+}
+
+
+
+@media (min-width: 62rem) {
+  .pf-ledger .pf-link {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);   /* text | image */
+  }
+}
+
+
+html {
+  background: #141414;
+}
+
+#sidebar {
+  background-color: #101010; 
+  background-image: var(--pf-noise-soft);
+  background-size: 260px 260px;
+}
+
+body::before {
+  opacity: .06;
+}
+
+@media (min-width: 62rem) {
+  .pf-ledger .pf-link { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .pf-ledger .pf-shot { order: 2; }
+}
+
+@media (min-width: 62rem) {
+  .pf-ledger .pf-body {
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; 
+    border-top: 0; 
+    padding: 0;
+  }
+  .pf-ledger .pf-spec { 
+    margin-top: .75rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pf-ledger .pf-tools {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .55rem;
+  }
+}
+
+#sidebar .pf-side-tag b {
+  font: 700 1.05rem/1.4 var(--pf-display);
+  color: var(--pf-paper);
+}
+
+/* accent line trimmed to the visible text */
+#sidebar p.pf-side-tag {
+  --trim-top: .35rem;
+  --trim-bottom: .1rem;
+  position: relative;
+  border-left: 0;
+  padding-left: calc(.75rem + 2px);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    background: var(--pf-neon);
+    box-shadow: none;
+    opacity: 1;
+  }
+
+  &:first-of-type { padding-top: 0; }
+  &:first-of-type::before { top: var(--trim-top); }
+  &:last-of-type::before { bottom: var(--trim-bottom); }
+}
+
+@media (max-width: 849px) {
+  #topbar-title {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+#sidebar .nav-item.pf-underline .nav-link > span::after {
+  transform-origin: left center;
+  transform: scaleX(1);
 }

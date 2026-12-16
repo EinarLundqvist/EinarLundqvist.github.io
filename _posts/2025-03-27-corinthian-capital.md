@@ -1,7 +1,20 @@
 ---
-title: Corinthian Capital
-description: Sample project page. Replace this text with a short summary of the project.
-date: 2025-03-27 12:00:00 +0100
+title: GPU-Driven Grass
+description: Procedurally placed grass, GPU-culled and renderd with indirect instancing.
+date: 2026-08-10 12:00:00 +0100
+
+tools:
+  - name: Unity
+    icon: /assets/img/icons/Unity.webp
+  - name: HLSL
+    icon: /assets/img/icons/HLSL.webp
+  - name: C#
+    icon: /assets/img/icons/Csharp.webp
+  - name: Blender
+    icon: /assets/img/icons/Blender.webp
+  - name: Substance Designer
+    icon: /assets/img/icons/SubstanceDesigner.webp
+
 image:
    path: /assets/img/work-1.webp   # thumbnail shown on the home list + top of the post
    alt: Corinthian Capital

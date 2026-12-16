@@ -1,5 +1,6 @@
 ---
 title: Volumetric Clouds
+description: Real-time volumetric clouds made in Unity with HLSL.
 date: 2026-11-21 12:00:00 +0100
 
 tools:
@@ -23,7 +24,6 @@ videos:
   - /assets/vid/VID_VolumetricClouds_2.mp4
   - /assets/vid/VID_VolumetricClouds_3.mp4
 
-description: Real-time volumetric clouds made in Unity with HLSL.
 ---
 
 

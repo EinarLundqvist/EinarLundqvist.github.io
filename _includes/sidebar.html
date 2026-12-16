@@ -18,19 +18,20 @@
       <span class="site-title-first">{{ title_first }}</span>
       {%- if title_rest != empty -%}<span class="site-title-rest">{{ title_rest }}</span>{%- endif -%}
     </a>
-    <p class="site-subtitle fst-italic mb-0">{{ site.tagline }}</p>
+    <p class="pf-side-tag"><b>Technical Artist</b></p>
+    <p class="pf-side-tag">Realtidsgrafik, shaders och pipeline-tools</p>
   </header>
   <!-- .profile-wrapper -->
 
   <nav class="flex-column flex-grow-1 w-100 ps-0">
     <ul class="nav">
-      <!-- home -->
-        <li class="nav-item{% if page.layout == 'home' %} active{% endif %}{% if page.layout == 'post' %} is-parent{% endif %}">
-          <a href="{{ '/' | relative_url }}" class="nav-link">
+    <!-- home -->
+      <li class="nav-item{% if page.layout == 'home' %} active{% elsif page.collection == 'posts' %} pf-underline{% endif %}">
+        <a href="{{ '/' | relative_url }}" class="nav-link">
           <i class="fa-fw fas fa-home"></i>
           <span>{{ site.data.locales[include.lang].tabs.home | upcase }}</span>
         </a>
-        <li class="nav-item{% if page.layout == 'home' %} active{% endif %}">
+      </li>
       <!-- the real tabs -->
       {% for tab in site.tabs %}
         <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
@@ -49,7 +50,7 @@
             <span>CV</span>
           </a>
           <a href="{{ '/cv/' | relative_url }}" class="cv-peek" tabindex="-1" aria-hidden="true">
-            <span class="cv-peek-clip"><img src="{{ '/assets/img/cvpreview.webp' | relative_url }}" alt=""></span>
+            <span class="cv-peek-clip"><img src="{{ '/assets/img/cvpreview.webp' | relative_url }}" width="480" height="679" alt=""></span>
           </a>
         </li>
         {% endif %}

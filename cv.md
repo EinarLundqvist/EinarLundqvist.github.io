@@ -4,6 +4,9 @@ title: CV
 permalink: /cv/
 ---
 <div class="pf-cv">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs">
+<link rel="preload" href="{{ '/assets/Einar Lundqvist CV.pdf' | relative_url }}" as="fetch" crossorigin>
 <div class="pf-cv-frame">
 <div id="pf-cv-view" data-pdf="{{ '/assets/Einar Lundqvist CV.pdf' | relative_url }}"></div>
 </div>

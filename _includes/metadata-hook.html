@@ -11,3 +11,12 @@
 
 <script src="{{ '/assets/js/pf-lang.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/portfolio.js' | relative_url }}" defer></script>
+
+<script>
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('#topbar-title')) return;
+    if (!matchMedia('(max-width: 849px)').matches) return;
+    e.stopPropagation();   // skip any theme click handler on the title
+    location.href = '{{ "/" | relative_url }}';
+  }, true);
+</script>

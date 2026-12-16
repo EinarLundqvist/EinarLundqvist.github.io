@@ -26,7 +26,10 @@
       '<strong>Planned internship period: September 2027 – April 2028.</strong>',
     'Softwares:': 'Software:',
     'Enligt överenskommelsen mellan spelbranschen och The Game Assemblys praktikprogram får varken student eller företag ha kontakt med varandra angående praktik före 15 april 2027. Eventuella praktikerbjudanden kan ges tidigast den 27 april.':
-      'As per the agreement between the <strong>Game Industry</strong> and <strong>The Game Assembly\'s</strong> internship program, neither student nor company may be in contact with one another regarding internships before 15/04/2027. <span class="pf-neon">Any internship offers can be made on April 27th, at the earliest.</span>'
+      'As per the agreement between the <strong>Game Industry</strong> and <strong>The Game Assembly\'s</strong> internship program, neither student nor company may be in contact with one another regarding internships before 15/04/2027. <span class="pf-neon">Any internship offers can be made on April 27th, at the earliest.</span>',
+    'Fokus på shaders och realtidsgrafik': 'Focused on shaders and real-time graphics',
+      'Söker praktik hösten 2027': 'Looking for an internship, autumn 2027',
+    'Realtidsgrafik, shaders och pipeline-tools': 'Real-time graphics, shaders and pipeline tools',
   };
 
   /* software tooltips */
@@ -76,7 +79,7 @@
 
   function translate() {
     document.documentElement.lang = 'en';
-    document.querySelectorAll('.content p, .content h2, .content h3, .content .pf-meta').forEach(function (el) {
+      document.querySelectorAll('.content p, .content h2, .content h3, .content .pf-meta, #sidebar .pf-side-tag').forEach(function (el) {
       var target = el.querySelector(':scope > .me-2') || el;   // keeps the theme's heading anchor link
       var key = clean(target.textContent);
       if (Object.prototype.hasOwnProperty.call(TEXT, key)) target.innerHTML = TEXT[key];
