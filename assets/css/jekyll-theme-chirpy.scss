@@ -2547,3 +2547,18 @@ body::before {
   transform-origin: left center;
   transform: scaleX(1);
 }
+
+.pf-tip {
+  translate: 0 4px;
+  transition: opacity .25s ease, translate .25s var(--pf-ease);
+}
+
+.pf-tip.is-on {
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-tip {
+    translate: none;
+  }
+}

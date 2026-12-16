@@ -1,37 +1,72 @@
 /* Cursor-following tooltip for .has-tip items (ported from the original portfolio). */
+/* Cursor-following tooltip for .has-tip items: glides between neighbouring items. */
 (function () {
   function init() {
     var items = document.querySelectorAll(".has-tip");
     if (!items.length) return;
 
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     var tip = document.createElement("div");
+    var label = document.createElement("span");
     tip.className = "pf-tip";
     tip.setAttribute("role", "tooltip");
+    tip.appendChild(label);
     document.body.appendChild(tip);
 
-    function place(x, y) {
+    var x = 0, y = 0, toX = 0, toY = 0, last = 0, frame = 0, timer = 0;
+
+    function draw() {
+      tip.style.transform = "translate(" + x + "px," + y + "px)";
+    }
+
+    /* ease the box toward its target a little on every frame */
+    function step(now) {
+      var k = 1 - Math.exp(-Math.max(0, now - last) / 60);   // higher number = slower glide
+      last = now;
+      x += (toX - x) * k;
+      y += (toY - y) * k;
+      if (Math.abs(toX - x) + Math.abs(toY - y) < .5) { x = toX; y = toY; frame = 0; }
+      else frame = requestAnimationFrame(step);
+      draw();
+    }
+
+    function place(px, py, jump) {
       var gap = 14, edge = 8;
       var w = tip.offsetWidth, h = tip.offsetHeight;
-      var vw = document.documentElement.clientWidth;   // width without the scrollbar
-      var left = x + gap, top = y + gap;
+      var vw = document.documentElement.clientWidth;
+      var left = px + gap, top = py + gap;
 
-      if (left + w > vw - edge) left = x - w - gap;            // flip near the right edge
-      if (top + h > innerHeight - edge) top = y - h - gap;     // flip near the bottom edge
+      if (left + w > vw - edge) left = px - w - gap;
+      if (top + h > innerHeight - edge) top = py - h - gap;
 
-      /* always keep the whole box on screen */
-      left = Math.max(edge, Math.min(left, vw - w - edge));
-      top = Math.max(edge, Math.min(top, innerHeight - h - edge));
+      toX = Math.max(edge, Math.min(left, vw - w - edge));
+      toY = Math.max(edge, Math.min(top, innerHeight - h - edge));
 
-      tip.style.transform = "translate(" + left + "px," + top + "px)";
+      if (jump || calm) { x = toX; y = toY; draw(); }
+      else if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
     }
-    function show(el, x, y) {
+
+    function show(el, px, py) {
+      clearTimeout(timer);
+      var visible = tip.classList.contains("is-on");
+      var changed = label.textContent !== el.dataset.tip;
+
       if (el.dataset.color) tip.style.setProperty("--tip-ring", el.dataset.color);
       else tip.style.removeProperty("--tip-ring");
-      tip.textContent = el.dataset.tip;
-      place(x, y);
+      label.textContent = el.dataset.tip;
+      if (visible && changed && !calm && label.animate) {
+        label.animate([{ opacity: 0 }, { opacity: 1 }], 220);
+      }
+
+      place(px, py, !visible);
       tip.classList.add("is-on");
     }
-    function hide() { tip.classList.remove("is-on"); }
+
+    /* short delay so crossing the gap between two items doesn't hide the box */
+    function hide() {
+      clearTimeout(timer);
+      timer = setTimeout(function () { tip.classList.remove("is-on"); }, 180);
+    }
 
     items.forEach(function (el) {
       el.addEventListener("pointerenter", function (e) {
@@ -394,6 +429,7 @@
       return i >= 2 ? row + tail[i - 2] : row;
     }).join('\n');
   }
+
 
   function init() {
     var pre = document.createElement('pre');
