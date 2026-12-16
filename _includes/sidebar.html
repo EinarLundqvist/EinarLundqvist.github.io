@@ -30,17 +30,7 @@
           <i class="fa-fw fas fa-home"></i>
           <span>{{ site.data.locales[include.lang].tabs.home | upcase }}</span>
         </a>
-        {% assign pf_projects = site.posts | where_exp: 'p', 'p.hidden != true' %}
-        <ul class="nav-sub">
-          {% for post in pf_projects %}
-            <li class="nav-sub-item{% if post.url == page.url %} active{% endif %}">
-              <a href="{{ post.url | relative_url }}" class="nav-sub-link">
-                <span>{{ post.title }}</span>
-              </a>
-            </li>
-          {% endfor %}
-        </ul>
-      </li>
+        <li class="nav-item{% if page.layout == 'home' %} active{% endif %}">
       <!-- the real tabs -->
       {% for tab in site.tabs %}
         <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
@@ -59,7 +49,7 @@
             <span>CV</span>
           </a>
           <a href="{{ '/cv/' | relative_url }}" class="cv-peek" tabindex="-1" aria-hidden="true">
-            <span class="cv-peek-clip"><img src="{{ '/assets/img/cvpreview.png' | relative_url }}" alt=""></span>
+            <span class="cv-peek-clip"><img src="{{ '/assets/img/cvpreview.webp' | relative_url }}" alt=""></span>
           </a>
         </li>
         {% endif %}

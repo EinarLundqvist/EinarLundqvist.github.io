@@ -185,12 +185,6 @@ html::-webkit-scrollbar-thumb {
   transform: scaleX(1);
 }
 
-// keep Home's underline while viewing a project
-#sidebar .nav-item.is-parent > .nav-link > span::after {
-  transform-origin: left center;
-  transform: scaleX(1);
-}
-
 #sidebar ul > li.nav-item .nav-link {
   border-radius: .2rem !important;
 }
@@ -1477,106 +1471,6 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 }
 
 
-
-
-
-/* ========== hairline project menu ========== */
-
-/* Home + menu share one background */
-#sidebar li.nav-item:has(.nav-sub) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  isolation: isolate;
-}
-#sidebar li.nav-item:has(.nav-sub)::before {
-  content: "";
-  grid-area: 1 / 1 / 3 / 2;
-  z-index: -1;
-  border-radius: 3px;
-  pointer-events: none;
-}
-#sidebar li.nav-item:has(.nav-sub):is(.active, .is-parent, :hover, :focus-within)::before {
-  background: var(--sidebar-hover-bg);
-}
-#sidebar li.nav-item:has(.nav-sub) > .nav-link {
-  grid-area: 1 / 1;
-  background: transparent !important;
-}
-
-/* no constant Home underline on project pages */
-#sidebar .nav-item.is-parent > .nav-link:not(:hover):not(:focus-visible) > span::after {
-  transform: scaleX(0);
-}
-
-/* the row of lines */
-#sidebar .nav-sub {
-  grid-area: 2 / 1;
-  position: relative;
-  display: flex;
-  gap: 4px;
-  margin: 0 .75rem;
-  padding: 0 0 .25rem;
-  list-style: none;
-}
-#sidebar .nav-sub-item {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-#sidebar .nav-sub-item::marker { content: none; }
-
-#sidebar .nav-sub-link {
-  display: block;
-  height: 1.5rem;                      /* closed */
-  border: 0;
-  background: linear-gradient(var(--pf-ring), var(--pf-ring)) left 0 bottom .7rem / 100% 1px no-repeat;
-  font-size: .8rem;
-  font-weight: 700;
-  letter-spacing: .02em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: #6f6f6f;
-  transition: height .45s var(--pf-ease) .1s;
-}
-#sidebar .nav-sub-link > span {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  overflow: hidden;
-  line-height: 1.25rem;
-  text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* open only when a title is showing */
-#sidebar .nav-sub:has(.nav-sub-link:hover, .nav-sub-link:focus-visible, .active) .nav-sub-link {
-  height: 2.75rem;
-  transition-delay: 0s;
-}
-#sidebar .nav-sub-item.active .nav-sub-link,
-#sidebar .nav-sub-link:hover,
-#sidebar .nav-sub-link:focus-visible {
-  background-image: linear-gradient(var(--pf-neon), var(--pf-neon));
-  background-size: 100% 2px;
-}
-#sidebar .nav-sub-item.active .nav-sub-link > span,
-#sidebar .nav-sub-link:hover > span,
-#sidebar .nav-sub-link:focus-visible > span {
-  opacity: 1;
-}
-#sidebar .nav-sub-item.active .nav-sub-link > span { color: var(--pf-neon); }
-
-/* only one title at a time */
-#sidebar .nav-sub:has(.nav-sub-link:hover) .active .nav-sub-link:not(:hover) > span {
-  opacity: 0;
-}
-
 /* ========== email copy button ========== */
 #access-contact .pf-copy {
   appearance: none;
@@ -1602,15 +1496,6 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   color: var(--pf-neon);
 }
 
-/* thicker hairline bars */
-#sidebar .nav-sub .nav-sub-link {
-  background-size: 100% 2px !important;   /* thickness of gray and orange bars */
-  border-radius: 0;
-}
-
-#sidebar .nav-sub-link > span {
-  transition: opacity .4s;
-}
 
 /* cat hover: shows it's clickable */
 .pf-cat {
@@ -1641,14 +1526,6 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
     text-align: left;
   }
 }
-
-/* no hairline menu when the right-hand panel is hidden */
-@media (max-width: 1199.98px) {
-  #sidebar .nav-sub {
-    display: none !important;
-  }
-}
-
 
 
 /* two columns of skills on phones */
@@ -1919,19 +1796,6 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   font-size: 1.5rem;
   letter-spacing: .22em;
   color: var(--pf-paper);
-}
-
-/* subtle gap before the last three lines (game projects) */
-#sidebar .nav-sub .nav-sub-item:nth-last-child(3) {
-  margin-left: .35rem;
-}
-
-/* the line before the gap also covers the gap when hovering */
-#sidebar .nav-sub .nav-sub-item:nth-last-child(4) .nav-sub-link {
-  margin-right: calc(-.6rem - 4px);    /* gap rule + spacing between lines */
-  padding-right: calc(.6rem + 4px);
-  background-origin: content-box;      /* line stops where it did before */
-  background-clip: content-box;
 }
 
 /* ========== CV page ========== */
@@ -2387,4 +2251,30 @@ h1:has(~ .content .pf-cv) {
 /* use the sidebar name's font everywhere the display font was used */
 :root {
   --pf-display: var(--bs-body-font-family);
+}
+
+
+.pf-cv-pop > span,
+#sidebar .cv-item .cv-peek img {
+  border: 2px solid #6e6e6e;
+}
+
+.pf-cv-pop {
+  width: 14rem;                /* was 11rem */
+  padding: 2rem 2.5rem 0;      /* was 1.5rem 1rem 0 */
+  translate: -53.5% 0;         /* keeps the preview in the same spot */
+}
+
+/* CV previews: whole outline turns orange on hover */
+.pf-cv-wrap .pf-cv-pop > span {
+  transition: translate .5s var(--pf-ease), rotate .5s var(--pf-ease), border-color .25s;
+}
+
+#sidebar .cv-item .cv-peek img {
+  transition: border-color .25s;
+}
+
+.pf-cv-wrap .pf-cv-pop:hover > span,
+#sidebar .cv-item .cv-peek:hover img {
+  border-color: var(--pf-neon);
 }

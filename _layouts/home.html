@@ -85,7 +85,7 @@ layout: default
       <a href="{{ post.url | relative_url }}" class="pf-link">
         <div class="pf-shot">
           {% if post.video %}
-          <video src="{{ post.video | relative_url }}" {% if pf_src != '' %}poster="{{ pf_src }}"{% endif %} autoplay loop muted playsinline {% if forloop.first %}preload="auto"{% else %}preload="metadata"{% endif %} disablepictureinpicture aria-label="{{ post.title | xml_escape }}"></video>
+          <video src="{{ post.video | relative_url }}" {% if pf_src != '' %}poster="{{ pf_src }}"{% endif %} loop muted playsinline preload="none" disablepictureinpicture aria-label="{{ post.title | xml_escape }}"></video>
             {% elsif pf_src != '' %}
               <img src="{{ pf_src }}" alt="{{ pf_alt }}" loading="lazy">
             {% endif %}
@@ -131,3 +131,16 @@ layout: default
 </div>
 
 {% include pf-bend.html %}
+
+<script>
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) entry.target.play().catch(function () {});
+        else entry.target.pause();
+      });
+    }, { rootMargin: '200px' });
+    document.querySelectorAll('.pf-shot video').forEach(function (v) { watcher.observe(v); });
+  })();
+</script>

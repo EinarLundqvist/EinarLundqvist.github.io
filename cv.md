@@ -7,7 +7,7 @@ permalink: /cv/
 <div class="pf-cv-frame">
 <div id="pf-cv-view" data-pdf="{{ '/assets/Einar Lundqvist CV.pdf' | relative_url }}"></div>
 </div>
-<p class="pf-cv-actions"><span class="pf-cv-wrap pf-cv-get"><a class="pf-btn" href="{{ '/assets/Einar Lundqvist CV.pdf' | relative_url }}" download>Take one to go <i class="fas fa-download"></i></a><a class="pf-cv-pop" href="{{ '/assets/Einar Lundqvist CV.pdf' | relative_url }}" download tabindex="-1" aria-hidden="true"><span style="background-image:url('{{ '/assets/img/cvpreview.png' | relative_url }}')"></span></a></span></p>
+<p class="pf-cv-actions"><span class="pf-cv-wrap pf-cv-get"><a class="pf-btn" href="{{ '/assets/Einar Lundqvist CV.pdf' | relative_url }}" download>Take one to go <i class="fas fa-download"></i></a><a class="pf-cv-pop" href="{{ '/assets/Einar Lundqvist CV.pdf' | relative_url }}" download tabindex="-1" aria-hidden="true"><span style="background-image:url('{{ '/assets/img/cvpreview.webp' | relative_url }}')"></span></a></span></p>
 </div>
 <p class="pf-cv-note">Enligt överenskommelsen mellan <strong>spelbranschen</strong> och <strong>The Game Assemblys</strong> praktikprogram får varken student eller företag ha kontakt med varandra angående praktik före 15 april 2027.<span class="pf-neon"> Eventuella praktikerbjudanden kan ges tidigast den 27 april.</span></p>
 {% include pf-bend.html %}

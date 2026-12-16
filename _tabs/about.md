@@ -38,33 +38,33 @@ order: 1
 <section class="pf-section">
 <h2 class="pf-h">Skills:</h2>
 <ul class="pf-skills">
-{% include pf-skill.html name="HLSL" icon="HLSL.png" %}
-{% include pf-skill.html name="C#" icon="Csharp.png" %}
-{% include pf-skill.html name="C++" icon="CPP.png" %}
-{% include pf-skill.html name="GLSL" icon="GLSL.png" %}
-{% include pf-skill.html name="Python" icon="Python.png" %}
-{% include pf-skill.html name="Python Plugins" icon="Blender.png" %}
-{% include pf-skill.html name="Shaderlab" icon="Shaderlab.png" %}
+{% include pf-skill.html name="HLSL" icon="HLSL.webp" %}
+{% include pf-skill.html name="C#" icon="Csharp.webp" %}
+{% include pf-skill.html name="C++" icon="CPP.webp" %}
+{% include pf-skill.html name="GLSL" icon="GLSL.webp" %}
+{% include pf-skill.html name="Python" icon="Python.webp" %}
+{% include pf-skill.html name="Python Plugins" icon="Blender.webp" %}
+{% include pf-skill.html name="Shaderlab" icon="Shaderlab.webp" %}
 </ul>
 </section>
 
 <section class="pf-section">
 <h2 class="pf-h">Softwares:</h2>
 <ul class="pf-skills">
-{% include pf-skill.html name="Houdini" icon="Houdini.png" color="#ff6a00" tip="Procedurell modellering, HDAs, VEX, VATs, simuleringar och export till spelmotor." %}
-{% include pf-skill.html name="Blender" icon="Blender.png" color="#ea7600" tip="Modellering, UV-wrapping, retopologi, baking, Geometry Nodes och Python addons." %}
-{% include pf-skill.html name="Designer" icon="SubstanceDesigner.png" color="#99E73F" tip="tiling PBR-material, VFX texturer, Mesh textur bakning." %}
-{% include pf-skill.html name="Painter" icon="SubstancePainter.png" color="#97E53E" tip="PBR-texturering, baking, smart materials." %}
-{% include pf-skill.html name="Unreal" icon="Unreal.png" color="#FFFFFF" tip="Material graph shaders, Blueprints, Niagara, PCG, Houdini Engine HDAs & VATs." %}
-{% include pf-skill.html name="Unity" icon="Unity.png" color="#808080" tip="Spelprogrammering C#, Shader Graph, HLSL, lighting och custom editor tools." %}
-{% include pf-skill.html name="Miro" icon="Miro.png" color="#FFDD33" tip="Moodboards, brainstorming, pipeline-blockouts, planering och retrospectives i team." %}
-{% include pf-skill.html name="Perforce P4V" icon="P4V.png" color="#4BB2EB" tip="Versionshantering i grupprojekt, fillåsning och konflikthantering." %}
-{% include pf-skill.html name="YouTrack" icon="YouTrack.png" color="#FB43E9" tip="Sprintplanering, agilt arbete, estimering och tids -hantering." %}
-{% include pf-skill.html name="GitHub" icon="GitHub.png" color="#8900E3" tip="Versionshantering, branches, pull requests, merge-konflikter." %}
+{% include pf-skill.html name="Houdini" icon="Houdini.webp" color="#ff6a00" tip="Procedurell modellering, HDAs, VEX, VATs, simuleringar och export till spelmotor." %}
+{% include pf-skill.html name="Blender" icon="Blender.webp" color="#ea7600" tip="Modellering, UV-wrapping, retopologi, baking, Geometry Nodes och Python addons." %}
+{% include pf-skill.html name="Designer" icon="SubstanceDesigner.webp" color="#99E73F" tip="tiling PBR-material, VFX texturer, Mesh textur bakning." %}
+{% include pf-skill.html name="Painter" icon="SubstancePainter.webp" color="#97E53E" tip="PBR-texturering, baking, smart materials." %}
+{% include pf-skill.html name="Unreal" icon="Unreal.webp" color="#FFFFFF" tip="Material graph shaders, Blueprints, Niagara, PCG, Houdini Engine HDAs & VATs." %}
+{% include pf-skill.html name="Unity" icon="Unity.webp" color="#808080" tip="Spelprogrammering C#, Shader Graph, HLSL, lighting och custom editor tools." %}
+{% include pf-skill.html name="Miro" icon="Miro.webp" color="#FFDD33" tip="Moodboards, brainstorming, pipeline-blockouts, planering och retrospectives i team." %}
+{% include pf-skill.html name="Perforce P4V" icon="P4V.webp" color="#4BB2EB" tip="Versionshantering i grupprojekt, fillåsning och konflikthantering." %}
+{% include pf-skill.html name="YouTrack" icon="YouTrack.webp" color="#FB43E9" tip="Sprintplanering, agilt arbete, estimering och tids -hantering." %}
+{% include pf-skill.html name="GitHub" icon="GitHub.webp" color="#8900E3" tip="Versionshantering, branches, pull requests, merge-konflikter." %}
 </ul>
 </section>
 
-<p class="pf-home-cta"><span class="pf-cv-wrap"><a class="pf-btn" href="{{ '/cv/' | relative_url }}">CV <i class="fas fa-arrow-right"></i></a><a class="pf-cv-pop" href="{{ '/cv/' | relative_url }}" tabindex="-1" aria-hidden="true"><span style="background-image:url('/assets/img/cvpreview.png')"></span></a></span></p>
+<p class="pf-home-cta"><span class="pf-cv-wrap"><a class="pf-btn" href="{{ '/cv/' | relative_url }}">CV <i class="fas fa-arrow-right"></i></a><a class="pf-cv-pop" href="{{ '/cv/' | relative_url }}" tabindex="-1" aria-hidden="true"><span style="background-image:url('/assets/img/cvpreview.webp')"></span></a></span></p>
 
 <p class="pf-disclaimer">All trademarked logos are the property of their owners and are not shown for affiliation.</p>
 {% include pf-bend.html %}
