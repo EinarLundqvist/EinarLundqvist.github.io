@@ -14,12 +14,12 @@
     {%- assign title_words = site.title | split: ' ' -%}
     {%- assign title_first = title_words | first -%}
     {%- assign title_rest = title_words | shift | join: ' ' -%}
-    <a class="site-title d-block" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
+    <div class="site-title d-block">
       <span class="site-title-first">{{ title_first }}</span>
       {%- if title_rest != empty -%}<span class="site-title-rest">{{ title_rest }}</span>{%- endif -%}
-    </a>
+    </div>
     <p class="pf-side-tag"><b>Technical Artist</b></p>
-    <p class="pf-side-tag">Realtidsgrafik, shaders och pipeline-tools</p>
+    <p class="pf-side-tag">Realtidsgrafik, shaders <br> och pipeline-tools</p>
   </header>
   <!-- .profile-wrapper -->
 

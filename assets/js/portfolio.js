@@ -1,5 +1,3 @@
-/* Cursor-following tooltip for .has-tip items (ported from the original portfolio). */
-/* Cursor-following tooltip for .has-tip items: glides between neighbouring items. */
 (function () {
   function init() {
     var items = document.querySelectorAll(".has-tip");
@@ -19,9 +17,9 @@
       tip.style.transform = "translate(" + x + "px," + y + "px)";
     }
 
-    /* ease the box toward its target a little on every frame */
+    
     function step(now) {
-      var k = 1 - Math.exp(-Math.max(0, now - last) / 60);   // higher number = slower glide
+      var k = 1 - Math.exp(-Math.max(0, now - last) / 60);  
       last = now;
       x += (toX - x) * k;
       y += (toY - y) * k;
@@ -62,7 +60,7 @@
       tip.classList.add("is-on");
     }
 
-    /* short delay so crossing the gap between two items doesn't hide the box */
+    
     function hide() {
       clearTimeout(timer);
       timer = setTimeout(function () { tip.classList.remove("is-on"); }, 180);
@@ -88,7 +86,7 @@
   else init();
 })();
 
-/* Left-to-right ascii decipher on .pf-btn and project titles */
+
 (function () {
   var GLYPHS = '.:-=+*#%@01/\\|<>'.split('');
   var DURATION = 700, BAND = 3, TRAIL = 4, TICK = 55;
@@ -141,7 +139,7 @@
     }
 
     function run() {
-      cancelAnimationFrame(raf);   // stop any run in progress
+      cancelAnimationFrame(raf); 
 
       var widths = chars.map(function (s) { return s.getBoundingClientRect().width; });
       wrap.classList.add('is-scrambling');
@@ -211,7 +209,6 @@
       setup(t, t.closest('.pf-link') || t);
     });
     document.querySelectorAll('.has-tip').forEach(function (el) {
-      // find whichever element holds the name itself
       var holder = [el].concat(Array.from(el.querySelectorAll('*'))).find(function (node) {
         return Array.from(node.childNodes).some(function (c) {
           return c.nodeType === 3 && c.textContent.trim();
@@ -220,14 +217,14 @@
       if (holder) setup(holder, el);
     });
 
-    // all other text links
+    
     var LINKS = '.content a, #panel-wrapper a, footer a, #breadcrumb a';
     var SKIP = '.pf-btn, .pf-link, .img-link, .popup, .anchor';
     document.querySelectorAll(LINKS).forEach(function (a) {
       if (!a.matches(SKIP)) setup(a, a);
     });
 
-    // sidebar: main nav buttons + project sub-links
+    
     document.querySelectorAll('#sidebar .nav-link > span, #sidebar .nav-sub-link > span').forEach(function (s) {
       setup(s, s.closest('a'));
     });
@@ -236,18 +233,18 @@
   else init();
 })();
 
-/* Typewriter that cycles phrases, with occasional typos it corrects */
+
 (function () {
   var NEIGHBORS = {
     q:'wa', w:'qes', e:'wrd', r:'etf', t:'ryg', y:'tuh', u:'yij', i:'uok', o:'ipl', p:'ol',
     a:'qsz', s:'awdx', d:'sefc', f:'drgv', g:'fthb', h:'gyjn', j:'hukm', k:'jilm', l:'kop',
     z:'asx', x:'zsdc', c:'xdfv', v:'cfgb', b:'vghn', n:'bhjm', m:'njk'
   };
-  var TYPE_MIN = 55, TYPE_MAX = 130; // ms per keystroke
-  var ERASE = 35;                    // ms per backspace
-  var HOLD = 1800;                   // ms a finished phrase stays on screen
-  var GAP = 400;                     // ms pause before typing the next one
-  var TYPO = 0.07;                   // chance of a typo per letter
+  var TYPE_MIN = 55, TYPE_MAX = 130; 
+  var ERASE = 35;    
+  var HOLD = 1800;   
+  var GAP = 400;  
+  var TYPO = 0.07;
 
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function rand(a, b) { return a + Math.random() * (b - a); }
@@ -270,7 +267,7 @@
     el.appendChild(text);
     el.appendChild(cursor);
 
-    // remove this if you want the animation even with "reduce motion" on
+    
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       text.textContent = phrases[0];
       return;
@@ -280,7 +277,7 @@
 
     var run = 0, i = 0, stopped = false;
 
-    // replaces the shared sleep in here: a stopped animation never wakes up again
+    
     function sleep(ms) {
       var mine = run;
       return new Promise(function (r) { setTimeout(function () { if (mine === run) r(); }, ms); });
@@ -303,9 +300,9 @@
 
     toggle.addEventListener('click', function () {
       stopped = !stopped; 
-      run++;                        // cancels the loop that is running
+      run++;                  
       el.classList.remove('is-typing');
-      if (stopped) render(phrases[i]);   // show the whole phrase
+      if (stopped) render(phrases[i]);  
       else loop(true);
       update();
     });
@@ -321,7 +318,7 @@
           var wrong = near[(Math.random() * near.length) | 0];
           if (ch !== ch.toLowerCase()) wrong = wrong.toUpperCase();
           out += wrong; render(out);
-          // sometimes keep typing a letter before noticing the mistake
+          
           var extra = (i + 1 < phrase.length && Math.random() < 0.4) ? 1 : 0;
           if (extra) { await sleep(rand(TYPE_MIN, TYPE_MAX)); out += phrase[i + 1]; render(out); }
           await sleep(rand(250, 450)); // "oh no"
@@ -369,10 +366,8 @@
 
 
 
-
-/* Little animated ASCII cat: blinks, swishes its tail, talks and shivers on click */
 (function () {
-  var TICK = 100;                       // ms per animation step
+  var TICK = 100; 
   var GLYPHS = '.:-=+*#%@01/\\|<>'.split('');
   var SHIVER_MS = 900, BAND = 2, SAY_MS = 2700, HOLD = SAY_MS - SHIVER_MS;
   var LINES = ['I need shell texturing', 'Planning my revenge on Schrödinger', '"I hate mondays"'];
@@ -413,7 +408,7 @@
       return '<span class="w' + (isWide(ch) ? 2 : 1) + '">' + ch + '</span>';
     }).join('');
   }
-  // same widths as the real characters, so the cat doesn't wobble sideways
+  
   function scrambleRow(line) {
     return Array.from(line).map(function (ch) {
       if (ch === ' ' || ch === '\uE000') return toHtml(ch);
@@ -445,7 +440,7 @@
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var step = 0, blink = 0, nextBlink = 12, hover = false;
     var eyes = EYES_OPEN, tailIdx = 0;
-    var fx = null, fxTimer = 0, fxId = 0;   // fx.head = row the shiver has reached
+    var fx = null, fxTimer = 0, fxId = 0; 
 
     function paint() {
       var head = fx ? fx.head : -1;
@@ -467,7 +462,7 @@
         fx.head = t * (BODY.length + BAND);
         if (t >= 1) {
           clearInterval(fxTimer);
-          fx.head = Infinity;                       // everything lit, nothing scrambled
+          fx.head = Infinity; 
           setTimeout(function () { if (id === fxId) { fx = null; paint(); } }, HOLD);
         }
         paint();
@@ -497,7 +492,7 @@
     pre.addEventListener('mouseenter', function () { hover = true; });
     pre.addEventListener('mouseleave', function () { hover = false; });
     pre.addEventListener('pointerdown', function (e) {
-      if (e.button !== 0) return;   // left click only
+      if (e.button !== 0) return; 
       e.preventDefault();
       say();
       if (!reduced) shiver();
@@ -524,7 +519,7 @@
 })();
 
 
-/* Arrow buttons and dots that cycle through a post's videos */
+
 (function () {
   function init() {
     document.querySelectorAll('.pf-carousel').forEach(function (box) {
@@ -582,10 +577,9 @@
 
 
 
-/* Make muted looping videos start reliably */
 (function () {
   function tryPlay(v) {
-    v.muted = true;          // set the property, not just the attribute
+    v.muted = true; 
     v.defaultMuted = true;
     v.playsInline = true;
     var p = v.play();
@@ -602,14 +596,14 @@
     v.defaultMuted = true;
     v.playsInline = true;
 
-    // retry as data arrives
+    
     ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'].forEach(function (ev) {
       v.addEventListener(ev, function () {
         if (v.paused && visible) tryPlay(v);
       });
     });
 
-    // play when on screen, pause when off screen
+    
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting;
@@ -627,7 +621,7 @@
     vids.forEach(setup);
   }
 
-  // recover when the tab or page comes back (tab switch, back/forward cache)
+  
   function resume() {
     document.querySelectorAll('video[data-ap-ready]').forEach(function (v) {
       var r = v.getBoundingClientRect();
@@ -639,25 +633,21 @@
   });
   window.addEventListener('pageshow', resume);
 
-  // last resort: first user interaction (e.g. Low Power Mode on iOS)
+  
   ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) {
     window.addEventListener(ev, resume, { once: true, passive: true });
   });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-  window.addEventListener('load', init); // catches anything injected late
+  window.addEventListener('load', init); 
 })();
 
 
-
-
-
-/* Copy to clipboard, with a "Kopierad!" box */
 document.addEventListener('click', function (e) {
   var btn = e.target.closest('.pf-copy, #sidebar a[aria-label="email"]');
   if (!btn) return;
-  e.preventDefault();   // stops the sidebar icon from opening a mail app
+  e.preventDefault();  
 
   var email = btn.dataset.copy || 'einar.lundqvist@gmail.com';
 
@@ -676,10 +666,6 @@ document.addEventListener('click', function (e) {
 });
 
 
-
-
-
-/* Move contact + socials into the footer on narrower screens */
 (function () {
   function init() {
     var footer = document.querySelector('footer');
@@ -692,7 +678,7 @@ document.addEventListener('click', function (e) {
     var box = document.createElement('div');
     box.className = 'pf-foot-contact';
 
-    /* remember where each section came from */
+    
     var marks = sections.map(function (s) {
       var mark = document.createComment(s.id);
       s.parentNode.insertBefore(mark, s);
@@ -722,11 +708,11 @@ document.addEventListener('click', function (e) {
 })();
 
 
-/* CV download button: a small square follows you down the CV, then unfolds into the real button */
+
 (function () {
-  var TOP = 90;      // px from the top of the window where the square stops and follows you
-  var INSET = 28;    // px in from the top right corner of the CV frame
-  var SIZE = 38;     // width of the square (same as 2.4rem in the CSS)
+  var TOP = 90;   
+  var INSET = 28;   
+  var SIZE = 38;    
 
   function init() {
     var wrap = document.querySelector('.pf-cv-get');
@@ -735,7 +721,7 @@ document.addEventListener('click', function (e) {
     var btn = wrap.querySelector('.pf-btn');
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     var floating = false, queued = false, anim = null;
-    var landed = false;      // latch: once it has unfolded, it stays unfolded
+    var landed = false; 
     var ro = null;
     btn.setAttribute('aria-label', 'Take one to go');
 
@@ -749,11 +735,11 @@ document.addEventListener('click', function (e) {
       var from = btn.getBoundingClientRect();
       if (anim) anim.cancel();
       if (toFloat) {
-        wrap.style.height = btn.offsetHeight + 'px';   // hold the button's place
-        wrap.style.width = btn.offsetWidth + 'px';     // + hold its full width too, so its left edge can't drift
+        wrap.style.height = btn.offsetHeight + 'px';  
+        wrap.style.width = btn.offsetWidth + 'px';   
       }
       floating = toFloat;
-      if (!floating) landed = true;                               // it has reached its spot
+      if (!floating) landed = true;                         
       wrap.classList.toggle('is-floating', floating);
       if (floating) place();
       else btn.style.left = btn.style.top = '';
@@ -762,14 +748,14 @@ document.addEventListener('click', function (e) {
       var to = btn.getBoundingClientRect();
       var x = (from.left - to.left) + 'px', y = (from.top - to.top) + 'px';
       anim = btn.animate(floating
-        ? [{ translate: x + ' ' + y }, { translate: '0px ' + y, offset: .6 }, { translate: '0px 0px' }]   // slide right, then rise
-        : [{ translate: x + ' ' + y }, { translate: x + ' 0px', offset: .4 }, { translate: '0px 0px' }],  // drop, then slide left
+        ? [{ translate: x + ' ' + y }, { translate: '0px ' + y, offset: .6 }, { translate: '0px 0px' }]  
+        : [{ translate: x + ' ' + y }, { translate: x + ' 0px', offset: .4 }, { translate: '0px 0px' }],  
         { duration: 650, easing: 'ease-in-out' });
     }
 
     function update(animate) {
       queued = false;
-      if (landed) {                                               // never float again, stop listening
+      if (landed) { 
         window.removeEventListener('scroll', queue);
         window.removeEventListener('resize', queue);
         if (ro) ro.disconnect();
@@ -789,7 +775,7 @@ document.addEventListener('click', function (e) {
 
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
-    if (window.ResizeObserver) {                                  // the CV loads late
+    if (window.ResizeObserver) {
       ro = new ResizeObserver(queue);
       ro.observe(document.body);
     }

@@ -9,6 +9,10 @@
 
 :root {
   --pf-neon: #e4a149;
+  --pf-gold: #c4a952;
+  --pf-olive: #a4b15a;
+  --pf-grad: linear-gradient(90deg, var(--pf-neon), var(--pf-gold), var(--pf-olive));
+
   --pf-paper: #a7a7a7;
   --pf-ink: #919191;
   --pf-panel: #242424;
@@ -123,7 +127,7 @@ html::-webkit-scrollbar-thumb {
   }
 }
 
-/* ---------- sidebar ---------- */
+
 #sidebar {
   border-right: 0;
   background-image: var(--pf-noise-soft);
@@ -188,33 +192,33 @@ html::-webkit-scrollbar-thumb {
 #sidebar ul > li.nav-item .nav-link {
   border-radius: .2rem !important;
 }
-/* ---------- CV preview in sidebar ---------- */
+
 #sidebar .cv-item {
-  --cv-w: 9rem;      /* picture width (was 5.5rem) */
-  --cv-hide: 2.75rem;  /* part tucked behind the button (was 3.5rem) */
+  --cv-w: 9rem;   
+  --cv-hide: 2.75rem;
   --cv-tilt: 5deg;
 }
 
 #sidebar .cv-item .cv-peek {
   display: grid;
-  grid-template-rows: 0fr;               /* closed: takes no space */
+  grid-template-rows: 0fr; 
   cursor: pointer;
   outline: none;
   transition: grid-template-rows .5s cubic-bezier(.22, 1, .36, 1);
 }
 
-/* open while the mouse is on the link OR the picture */
+
 #sidebar .cv-item:hover .cv-peek,
 #sidebar .cv-item:has(.nav-link:focus-visible) .cv-peek {
   grid-template-rows: 1fr;
 }
 
-/* the clip: its top edge acts like the bottom edge of the CV button */
+
 #sidebar .cv-item .cv-peek-clip {
   display: block;
   min-height: 0;
   overflow: hidden;
-  padding-inline: 1.25rem;   /* room for the glow and tilted corners */
+  padding-inline: 1.25rem; 
 }
 
 #sidebar .cv-item .cv-peek img {
@@ -222,7 +226,7 @@ html::-webkit-scrollbar-thumb {
   width: var(--cv-w);
   max-width: 100%;
   height: auto;
-  margin: 0 auto calc(1.5rem - var(--cv-hide));   /* a bit more room for the shadow */
+  margin: 0 auto calc(1.5rem - var(--cv-hide)); 
   border: 0;
   border-radius: .2rem;
   transform-origin: 50% 0;
@@ -233,11 +237,11 @@ html::-webkit-scrollbar-thumb {
 
 #sidebar .cv-item:hover .cv-peek img,
 #sidebar .cv-item:has(.nav-link:focus-visible) .cv-peek img {
-  translate: 0 calc(-1 * var(--cv-hide));  /* top part stays behind the button */
+  translate: 0 calc(-1 * var(--cv-hide));
   rotate: var(--cv-tilt);
 }
 
-/* keep the CV link highlighted while the mouse is on the picture */
+
 #sidebar ul li.nav-item.cv-item:hover a.nav-link {
   background-color: var(--sidebar-hover-bg);
 }
@@ -254,7 +258,7 @@ html::-webkit-scrollbar-thumb {
   }
 }
 
-/* ---------- page hero ---------- */
+
 h1.hero {
   display: block !important;
   margin: clamp(1.5rem, 4vw, 3rem) 0 4.5rem;
@@ -300,7 +304,7 @@ h1.hero.hero--left {
   animation: pf-blink 1s steps(1) infinite;
 }
 
-/* solid while typing, blinks when idle */
+
 .pf-typer.is-typing .pf-cursor {
   animation: none;
 }
@@ -313,7 +317,7 @@ h1.hero.hero--left {
   display: none !important;
 }
 
-/* ---------- about page ---------- */
+
 .pf-section {
   margin: 0 0 2.5rem;
 }
@@ -344,9 +348,9 @@ h1.hero.hero--left {
 .pf-portrait {
   position: relative;
   float: right;
-  width: 14rem;        /* same as the image width */
-  height: 22rem;       /* shorter than the image: only the bottom spills into the text */
-  margin: -4rem 6rem 0 0;  /* no right margin: image edge lines up with the timeline's right edge */
+  width: 14rem; 
+  height: 22rem;
+  margin: -4rem 6rem 0 0;
 }
 
 .pf-portrait img {
@@ -590,7 +594,7 @@ h1.hero.hero--left {
   opacity: 1;
 }
 
-/* ---------- contact page ---------- */
+
 .pf-contact-list {
   display: grid;
   gap: 1.1rem;
@@ -685,7 +689,7 @@ h1.hero.hero--left {
   scale: .95;
 }
 
-/* ---------- disclaimer ---------- */
+
 .pf-disclaimer {
   margin-top: 2rem;
   font-size: .7rem;
@@ -717,7 +721,7 @@ h1.hero.hero--left {
   }
 }
 
-/* ---------- transparent top bar ---------- */
+
 #topbar-wrapper {
   height: 3rem;
   background: transparent !important;
@@ -731,7 +735,7 @@ h1.hero.hero--left {
   background: transparent;
 }
 
-/* ---------- home page: About Me button ---------- */
+
 .pf-home-cta {
   display: flex;
   justify-content: center;
@@ -759,22 +763,21 @@ h1.hero.hero--left {
   color: var(--pf-neon);
 }
 
-/* ---------- button text: left-to-right ascii decipher on hover ---------- */
+
 .pf-scramble {
   position: relative;
-  display: inline;            /* was inline-block */
+  display: inline;      
 }
 
-.pf-word {                    /* new */
+.pf-word {                
   white-space: nowrap;
 }
 
-.pf-scramble.is-scrambling .pf-sc {   /* was .pf-btn.is-scrambling .pf-sc */
+.pf-scramble.is-scrambling .pf-sc { 
   display: inline-block;
   text-align: center;
 }
 
-/* real text for screen readers; the per-letter spans are aria-hidden */
 .pf-sr {
   position: absolute;
   width: 1px;
@@ -791,7 +794,6 @@ h1.hero.hero--left {
   white-space: pre;
 }
 
-/* lock each letter's width while animating so the button never jitters */
 .pf-btn.is-scrambling .pf-sc {
   display: inline-block;
   text-align: center;
@@ -802,25 +804,20 @@ h1.hero.hero--left {
   font-weight: 700;
 }
 
-/* ==========================================================================
-   Work display: LEDGER
-   ========================================================================== */
-
-/* ---------- shared base ---------- */
 .pf-works {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);   /* add */
+  grid-template-columns: minmax(0, 1fr);  
   margin: 0;
 }
 
 .pf-work {
   display: block;
-  min-width: 0;                            /* add */
+  min-width: 0;                        
 }
 
 .pf-ledger .pf-link {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);   /* add */
+  grid-template-columns: minmax(0, 1fr); 
   gap: .9rem;
 }
 
@@ -843,7 +840,6 @@ h1.hero.hero--left {
   aspect-ratio: 16 / 9;
   border-radius: .15rem;
   background: var(--pf-panel) var(--pf-noise-soft) 0 0 / 260px 260px;
-  /* same ring language as the old cards: grey on top, orange grows from under it */
   --pf-card-ring: 1.5px;
   box-shadow:
     0 0 0 2px var(--pf-ring),
@@ -1181,13 +1177,13 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 }
 
 
-/* ---------- CV button preview ---------- */
+
 .pf-cv-wrap {
   position: relative;
   display: inline-block;
 }
 
-/* wider CV button */
+
 .pf-cv-wrap .pf-btn {
   justify-content: center;
   min-width: 12rem;
@@ -1439,11 +1435,11 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   .pf-bend { display: none; }
 }
 
-/* let clicks pass through the strip's empty space */
+
 .pf-bend { pointer-events: none; }
 .pf-bend-canvas { pointer-events: auto; }
 
-/* no breadcrumb separators between the decipher effect's letters */
+
 #breadcrumb a span::after {
   content: none !important;
 }
@@ -1452,7 +1448,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   color: var(--pf-neon);
 }
 
-/* timeline line: solid on the left, fades out to the right */
+
 @media (min-width: 48rem) {
   .pf-timeline::before {
     background: linear-gradient(to right, var(--tl-line) 92%, transparent);
@@ -1465,7 +1461,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 }
 
 
-/* ========== email copy button ========== */
+
 #access-contact .pf-copy {
   appearance: none;
   margin: 0;
@@ -1491,7 +1487,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 }
 
 
-/* cat hover: shows it's clickable */
+
 .pf-cat {
   transition: opacity .3s, color .3s, translate .3s var(--pf-ease);
 }
@@ -1502,7 +1498,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   translate: 0 -3px;
 }
 
-/* contact info in the footer */
+
 @media (max-width: 1199.98px) {
   footer {
     height: auto !important;
@@ -1522,7 +1518,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 }
 
 
-/* two columns of skills on phones */
+
 @media (max-width: 35rem) {
   .pf-skills {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1542,24 +1538,23 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   }
 }
 
-/* portrait below the typer */
 @media (min-width: 35.01rem) {
   .pf-portrait {
-    margin-top: -9.15rem;    /* keeps roughly the old desktop position */
+    margin-top: -9.15rem;
   }
 }
 
 @media (max-width: 35rem) {
   .pf-typer {
-    margin-bottom: .75rem;   /* was 3.5rem */
+    margin-bottom: .75rem; 
   }
 
   .pf-portrait {
-    margin: 0 auto .75rem;   /* was 0 auto 1.5rem */
+    margin: 0 auto .75rem; 
   }
 }
 
-/* phones: three centered columns, name under icon */
+
 @media (max-width: 35rem) {
   .pf-skills {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1581,15 +1576,15 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   }
 }
 
-/* pill-shaped social buttons */
+
 #access-socials a.post-tag {
   border-radius: 999px !important;
 }
 
 
-/* timeline dropdowns */
+
 .pf-more summary {
-  display: block;               /* hides the default triangle */
+  display: block;  
   cursor: pointer;
   list-style: none;
 }
@@ -1598,7 +1593,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   display: none;
 }
 
-/* arrow next to the title */
+
 .pf-more summary h3::after {
   content: "";
   display: inline-block;
@@ -1608,12 +1603,12 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   border-right: 2px solid var(--pf-neon);
   border-bottom: 2px solid var(--pf-neon);
   vertical-align: .15em;
-  rotate: 45deg;                /* points down */
+  rotate: 45deg;
   transition: rotate .25s var(--pf-ease);
 }
 
 .pf-more[open] summary h3::after {
-  rotate: 225deg;               /* points up */
+  rotate: 225deg;
 }
 
 .pf-more summary:focus-visible {
@@ -1621,7 +1616,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   outline-offset: 4px;
 }
 
-/* keep the timeline full width when dropdowns are closed */
+
 .pf-timeline {
   width: 100%;
   box-sizing: border-box;
@@ -1637,11 +1632,11 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 @media (min-width: 48rem) {
   .pf-timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;      /* opening one column doesn't stretch the other */
+    align-items: start;
   }
 }
 
-/* praktik period: orange but not bold */
+
 .pf-timeline strong {
   font-weight: 400;
 }
@@ -1653,12 +1648,12 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 .pf-more h3 .pf-sc.is-lit {
   color: var(--code-color);
 }
-/* stop the timeline titles shifting while deciphering */
+
 .pf-more h3 .pf-scramble.is-scrambling .pf-sc {
-  line-height: 0;     /* letters no longer affect the line height */
+  line-height: 0; 
 }
 
-/* arrow in a rounded square */
+
 .pf-more summary h3::after {
   content: "";
   display: inline-block;
@@ -1675,7 +1670,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 }
 
 .pf-more[open] summary h3::after {
-  rotate: 180deg;              /* arrow points up */
+  rotate: 180deg;       
 }
 
 .pf-more summary:hover h3::after,
@@ -1683,17 +1678,17 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   background-color: rgb(228 161 73 / 18%);
 }
 
-/* cap the strip's size on wide screens */
+
 .pf-bend-canvas {
   max-height: 550px;
 }
 
-/* back to top button above the scrolling images */
+
 #back-to-top {
   z-index: 10 !important;
 }
 
-/* CV reader */
+
 #pf-cv-view canvas {
   display: block;
   width: 100%;
@@ -1703,10 +1698,9 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 }
 
 
-/* reserve the CV's space while it loads */
 #pf-cv-view {
   width: 100%;
-  aspect-ratio: 210 / 297;     /* one A4 page */
+  aspect-ratio: 210 / 297;
   margin-bottom: 1.5rem;
 }
 
@@ -1714,13 +1708,13 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   margin-bottom: 0;
 }
 
-/* round download badge on the CV preview */
+
 .pf-cv-get .pf-cv-pop > span {
   position: relative;
 }
 
 .pf-cv-get .pf-cv-pop > span::after {
-  content: "\f019";                      /* same as fa-download */
+  content: "\f019";
   font: 900 1.75rem/1 "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 6 Pro", "Font Awesome 5 Free";
   color: var(--pf-neon);
   position: absolute;
@@ -1733,7 +1727,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230f0f0f' fill-opacity='.85'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* "Game Projects" centered inside the ascii divider */
+
 .pf-ledger .pf-work.pf-work-head {
   display: flex;
   align-items: center;
@@ -1762,7 +1756,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   color: var(--pf-neon);
 }
 
-/* make the Game Projects divider stand out */
+
 .pf-ledger .pf-work.pf-work-head {
   margin-block: 5rem 2rem;
   gap: 1.5rem;
@@ -1775,7 +1769,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   opacity: 1;
 }
 
-/* fade toward the outer edges */
+
 .pf-ledger .pf-work.pf-work-head::before {
   -webkit-mask-image: linear-gradient(to right, transparent, #000);
   mask-image: linear-gradient(to right, transparent, #000);
@@ -1793,13 +1787,12 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   color: var(--pf-paper);
 }
 
-/* ========== CV page ========== */
+
 .pf-cv {
   max-width: 760px;
   margin: 0 auto;
 }
 
-/* viewfinder corners, outside the page so they never cover text */
 .pf-cv-frame {
   --l: 1.1rem;
   --c: linear-gradient(var(--pf-neon), var(--pf-neon));
@@ -1826,7 +1819,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 
 #pf-cv-view {
   width: 100%;
-  aspect-ratio: 210 / 297;     /* reserves one A4 page while loading */
+  aspect-ratio: 210 / 297;
 
   canvas {
     display: block;
@@ -1839,7 +1832,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
 
 .pf-cv-frame:not(.is-ready) canvas { opacity: 0; }
 
-/* one orange scan line uncovers the CV */
+
 @media (prefers-reduced-motion: no-preference) {
   .pf-cv-frame.is-ready #pf-cv-view {
     animation: pf-cv-reveal .9s linear both;
@@ -1877,7 +1870,7 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   text-align: left;
 }
 
-/* clickable links over the CV */
+
 .pf-cv-page { position: relative; margin-bottom: 1.5rem; }
 .pf-cv-page:last-child { margin-bottom: 0; }
 #pf-cv-view .pf-cv-page canvas { margin: 0; }
@@ -1898,17 +1891,17 @@ a:not(.post-tag, .pf-btn, .pf-link, .img-link):hover * {
   }
 }
 
-/* let the clip-path extend past the box so the shadow isn't cut off */
+
 @keyframes pf-cv-reveal {
   from { clip-path: inset(0 -3rem 100% -3rem); }
   to   { clip-path: inset(0 -3rem -3rem -3rem); }
 }
 
-/* ---------- language box (bottom right) ---------- */
+
 .pf-lang {
   position: fixed;
   inset: auto 1.5rem 1.5rem auto;
-  z-index: 1000;                 /* above the cat and back-to-top */
+  z-index: 1000;     
   width: max-content;
   max-width: calc(100vw - 3rem);
   margin: 0;
@@ -1968,7 +1961,6 @@ html[data-pf-lang="en"] .pf-flag .pf-flag-sv { display: none; }
 html[data-pf-lang="en"] .pf-flag .pf-flag-en { display: block; }
 
 
-/* ---------- sword-slash outline on the language box ---------- */
 @property --pf-slash {
   syntax: '<angle>';
   inherits: false;
@@ -1976,14 +1968,14 @@ html[data-pf-lang="en"] .pf-flag .pf-flag-en { display: block; }
 }
 
 .pf-lang {
-  border-color: var(--pf-ring);      /* dim track under the slash */
+  border-color: var(--pf-ring);  
 }
 
 .pf-lang::before {
   content: "";
   position: absolute;
-  inset: -2px;                       /* sits exactly on the border */
-  padding: 2px;                      /* thickness of the slash */
+  inset: -2px;          
+  padding: 2px;                   
   border-radius: 3px;
   pointer-events: none;
     background: conic-gradient(from var(--pf-slash),
@@ -1993,7 +1985,6 @@ html[data-pf-lang="en"] .pf-flag .pf-flag-en { display: block; }
     transparent 180deg,
     var(--pf-neon) 330deg,
     transparent 350deg);
-  /* cut out the middle so only the outline shows */
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -2010,7 +2001,7 @@ html[data-pf-lang="en"] .pf-flag .pf-flag-en { display: block; }
 }
 
 
-/* ---------- stop/play button beside the typewriter ---------- */
+
 .pf-typer {
   position: relative;
   width: fit-content;
@@ -2020,7 +2011,7 @@ html[data-pf-lang="en"] .pf-flag .pf-flag-en { display: block; }
   position: absolute;
   top: 0;
   bottom: 0;
-  right: 100%;                 /* just left of the text, without pushing it */
+  right: 100%;           
   width: 1.6rem;
   padding: 0;
   border: 0;
@@ -2039,11 +2030,11 @@ html[data-pf-lang="en"] .pf-flag .pf-flag-en { display: block; }
 .pf-typer.is-stopped .pf-cursor { display: none; }
 
 @media (hover: none) {
-  .pf-typer-toggle { opacity: .6; }   /* touch screens can't hover */
+  .pf-typer-toggle { opacity: .6; }
 }
 
 
-/* ---------- project navigation cards ---------- */
+
 .pf-nav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2107,11 +2098,9 @@ html[data-pf-lang="en"] .pf-flag .pf-flag-en { display: block; }
 }
 
 
-/* ---------- floating CV download button ---------- */
 .pf-cv-get {
   vertical-align: top;
 
-  /* how far left the settled button sits; set to the measured value below */
   --settle-shift: 1.4rem;
   margin-left: calc(var(--settle-shift) * -1);
 
@@ -2122,7 +2111,6 @@ html[data-pf-lang="en"] .pf-flag .pf-flag-en { display: block; }
   --label-w: 8rem;
 }
 
-/* Unfolded state */
 .pf-cv-get .pf-btn {
   box-sizing: border-box;
   justify-content: center;
@@ -2144,11 +2132,10 @@ html[data-pf-lang="en"] .pf-flag .pf-flag-en { display: block; }
   vertical-align: top;
   transition:
     max-width var(--unfold-dur) var(--unfold-ease),
-    /* text reveals slightly after the button starts widening */
     clip-path calc(var(--unfold-dur) * .85) var(--unfold-ease) calc(var(--unfold-dur) * .15);
 }
 
-/* Folded state */
+
 .pf-cv-get.is-floating .pf-btn {
   position: fixed;
   z-index: 20;
@@ -2187,19 +2174,19 @@ html[data-pf-lang="en"] .pf-flag .pf-flag-en { display: block; }
   margin-bottom: 0;
 }
 
-/* no fold animation while the page is loading */
+
 .pf-cv-get:not(.is-animated) .pf-btn,
 .pf-cv-get:not(.is-animated) .pf-btn .pf-scramble {
   transition: none !important;
 }
 
 
-/* hide the CV title */
+
 h1:has(~ .content .pf-cv) {
   display: none !important;
 }
 
-/* ---------- CV disclaimer ---------- */
+
 .content p.pf-cv-note {
   max-width: calc(760px - 28px);
   margin: 0 auto 2rem;
@@ -2250,12 +2237,12 @@ h1:has(~ .content .pf-cv) {
 }
 
 .pf-cv-pop {
-  width: 14rem;                /* was 11rem */
-  padding: 2rem 2.5rem 0;      /* was 1.5rem 1rem 0 */
-  translate: -53.5% 0;         /* keeps the preview in the same spot */
+  width: 14rem;              
+  padding: 2rem 2.5rem 0;      
+  translate: -53.5% 0;      
 }
 
-/* CV previews: whole outline turns orange on hover */
+
 .pf-cv-wrap .pf-cv-pop > span {
   transition: translate .5s var(--pf-ease), rotate .5s var(--pf-ease), border-color .25s;
 }
@@ -2270,7 +2257,7 @@ h1:has(~ .content .pf-cv) {
 }
 
 .pf-cv-get {
-  --label-w: 12rem;   /* was 8rem */
+  --label-w: 12rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2304,7 +2291,7 @@ h1:has(~ .content .pf-cv) {
   color: var(--code-color);
 }
 
-/* solid underline that survives the decipher effect */
+
 .has-tip {
   text-decoration: none;
 }
@@ -2323,7 +2310,7 @@ h1:has(~ .content .pf-cv) {
   margin-top: 4rem;
 }
 
-/* "Technical Artist" under the top bar title on mobile */
+
 @media (max-width: 849px) {
   #topbar-title {
     line-height: 1.2;
@@ -2346,7 +2333,7 @@ h1:has(~ .content .pf-cv) {
     text-align: center !important;
   }
     #topbar-title {
-    font-size: 0;      /* hides "About" */
+    font-size: 0;
   }
 
   #topbar-title::before {
@@ -2357,7 +2344,7 @@ h1:has(~ .content .pf-cv) {
 }
 
 
-/* home page intro */
+
 .content.pf-intro {
   margin: clamp(2rem, 6vw, 4.5rem) 0 clamp(3rem, 7vw, 5rem);
   text-align: center;
@@ -2417,7 +2404,7 @@ h1:has(~ .content .pf-cv) {
   }
 }
 
-/* pull the focus line up under "Technical Artist" */
+
 #sidebar .site-subtitle {
   margin-bottom: 0 !important;
   padding-bottom: 0;
@@ -2428,7 +2415,7 @@ h1:has(~ .content .pf-cv) {
 #sidebar .pf-side-tag {
   margin-top: .35rem;
 }
-/* softer focus line */
+
 #sidebar .pf-side-tag {
   color: var(--text-muted-color);
 }
@@ -2459,7 +2446,7 @@ h1:has(~ .content .pf-cv) {
 
 @media (min-width: 62rem) {
   .pf-ledger .pf-link {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);   /* text | image */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
 }
 
@@ -2508,7 +2495,6 @@ body::before {
   color: var(--pf-paper);
 }
 
-/* accent line trimmed to the visible text */
 #sidebar p.pf-side-tag {
   --trim-top: .35rem;
   --trim-bottom: .1rem;
@@ -2561,4 +2547,146 @@ body::before {
   .pf-tip {
     translate: none;
   }
+}
+
+
+
+:root[data-bs-theme=dark] {
+  --link-underline-color: color-mix(in srgb, var(--pf-neon) 45%, transparent);
+  --sidebar-hover-bg: color-mix(in srgb, var(--pf-gold) 9%, transparent);
+  --tag-hover: color-mix(in srgb, var(--pf-gold) 15%, transparent);
+}
+
+::selection { background: var(--pf-gold); }
+
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--pf-neon), var(--pf-gold), var(--pf-olive)) padding-box;
+  border: solid transparent;
+  border-width: 0 4px;
+}
+
+#sidebar .nav-link > span::after {
+  background: var(--pf-grad);
+  box-shadow: 0 0 .6rem color-mix(in srgb, var(--pf-gold) 60%, transparent);
+}
+
+#sidebar p.pf-side-tag::before { background: var(--pf-gold); }
+#sidebar p.pf-side-tag:last-of-type::before {
+  background: linear-gradient(var(--pf-gold), var(--pf-olive));
+}
+
+.pf-btn,
+.pf-btn:hover,
+.pf-btn:focus-visible {
+  background: linear-gradient(90deg, var(--pf-neon), var(--pf-gold), var(--pf-olive)) 0 0 / 180% 100%;
+}
+
+.pf-btn {
+  transition: background-position .5s var(--pf-ease), box-shadow .4s, scale .12s;
+}
+
+.pf-btn:hover,
+.pf-btn:focus-visible {
+  background-position: 100% 0;
+  box-shadow: 0 0 .8rem color-mix(in srgb, var(--pf-gold) 55%, transparent);
+}
+
+.pf-lang .pf-btn,
+.pf-lang .pf-btn:hover,
+.pf-lang .pf-btn:focus-visible { background: transparent; }
+
+.pf-lang::before {
+  background: conic-gradient(from var(--pf-slash),
+    transparent 0deg, var(--pf-neon) 90deg, var(--pf-gold) 140deg, var(--pf-olive) 165deg,
+    transparent 180deg, var(--pf-neon) 270deg, var(--pf-gold) 320deg, var(--pf-olive) 345deg,
+    transparent 360deg);
+}
+
+.pf-timeline::before {
+  background: linear-gradient(to bottom, var(--pf-neon), var(--pf-gold), var(--pf-olive), transparent);
+}
+
+@media (min-width: 48rem) {
+  .pf-timeline::before {
+    background: linear-gradient(to right, var(--pf-neon), var(--pf-gold), var(--pf-olive) 85%, transparent);
+  }
+}
+
+.pf-timeline li { --pf-accent: var(--pf-neon); }
+.pf-timeline li:nth-child(3n+2) { --pf-accent: var(--pf-gold); }
+.pf-timeline li:nth-child(3n) { --pf-accent: var(--pf-olive); }
+.pf-timeline li::before { background: var(--pf-accent); }
+.pf-timeline time,
+.pf-timeline strong { color: var(--pf-accent); }
+
+.pf-ledger .pf-work:nth-child(4n+1) { --pf-accent: var(--pf-neon); }
+.pf-ledger .pf-work:nth-child(2n)   { --pf-accent: var(--pf-gold); }
+.pf-ledger .pf-work:nth-child(4n+3) { --pf-accent: var(--pf-olive); }
+
+.pf-ledger .pf-work-head ~ .pf-work:nth-child(4n+2) { --pf-accent: var(--pf-neon); }
+.pf-ledger .pf-work-head ~ .pf-work:nth-child(2n+1) { --pf-accent: var(--pf-gold); }
+.pf-ledger .pf-work-head ~ .pf-work:nth-child(4n)   { --pf-accent: var(--pf-olive); }
+
+.pf-ledger .pf-title,
+.pf-ledger .pf-year,
+.pf-ledger .pf-ascii { color: var(--pf-accent); }
+
+.pf-ledger .pf-desc .pf-year { color: var(--label-color); }
+
+.pf-ledger .pf-shot {
+  box-shadow:
+    0 0 0 2px var(--pf-ring),
+    0 0 0 1px var(--pf-accent),
+    0 6px 18px 0 rgb(0 0 0 / 45%);
+}
+
+.pf-ledger .pf-link:hover .pf-shot,
+.pf-ledger .pf-link:focus-visible .pf-shot {
+  box-shadow:
+    0 0 0 2px var(--pf-ring),
+    0 0 0 3.5px var(--pf-accent),
+    0 6px 18px 0 rgb(0 0 0 / 45%);
+}
+
+.pf-ledger .pf-work .pf-shot::after { --c: var(--pf-accent); }
+
+.pf-ledger .pf-work.pf-work-head::before { color: var(--pf-neon); }
+.pf-ledger .pf-work.pf-work-head::after { color: var(--pf-olive); }
+.pf-work-head h2 { color: var(--pf-paper); }
+
+.pf-cv-frame::before {
+  --a: linear-gradient(var(--pf-neon), var(--pf-neon));
+  --b: linear-gradient(var(--pf-gold), var(--pf-gold));
+  --d: linear-gradient(var(--pf-olive), var(--pf-olive));
+  background:
+    var(--a) left top / var(--l) 2px no-repeat,
+    var(--a) left top / 2px var(--l) no-repeat,
+    var(--b) right top / var(--l) 2px no-repeat,
+    var(--b) right top / 2px var(--l) no-repeat,
+    var(--b) left bottom / var(--l) 2px no-repeat,
+    var(--b) left bottom / 2px var(--l) no-repeat,
+    var(--d) right bottom / var(--l) 2px no-repeat,
+    var(--d) right bottom / 2px var(--l) no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-btn { transition: none; }
+}
+
+.pf-works .pf-shot video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.02 !important;
+}
+
+#sidebar .site-title {
+  cursor: text;
+  user-select: text;
+}
+
+#sidebar .site-title:hover {
+  color: var(--site-title-color);
 }

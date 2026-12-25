@@ -1,13 +1,6 @@
-/* Language choice: Svenska = the text already in the site files, English = the translations below.
-   Must be loaded BEFORE portfolio.js, so the text is swapped before the hover effects split it up.
-   Testing: ?lang=ask shows the popup again, ?lang=en / ?lang=sv forces a language. */
 (function () {
   var KEY = 'pf-lang';
 
-  /* Left: the Swedish text exactly as it appears on the site. Right: English.
-     If you edit a Swedish text, update its left side too, or it will stay Swedish. */
-
-  /* paragraphs and headings (the right side may contain HTML) */
   var TEXT = {
     'Jag är en Technical Artist med fokus på shaders. Jag Studerar Procedural Art på The Game Assembly (TGA) i Stockholm och har en bakgrund i spelprogrammering. Jag söker en praktikplats i höst (2027) där jag kan vidareutvecklas inom tech art och få nya kunskaper inom shaders, rendering och video game graphics!':
       'I’m a Technical Artist focused on shaders. I study Procedural Art at The Game Assembly (TGA) in Stockholm and have a background in game programming. <strong>I’m looking for an internship in autumn 2027</strong> where I can keep growing in tech art and learn more about shaders, rendering and video game graphics!',
@@ -32,7 +25,7 @@
     'Realtidsgrafik, shaders och pipeline-tools': 'Real-time graphics, shaders and pipeline tools',
   };
 
-  /* software tooltips */
+  
   var TIPS = {
     'Procedurell modellering, HDAs, VEX, VATs, simuleringar och export till spelmotor.':
       'Procedural modelling, HDAs, VEX, VATs, simulations and export to game engines.',
@@ -56,7 +49,7 @@
       'Version control, branches, pull requests and merge conflicts.'
   };
 
-  /* messages created by scripts */
+  
   var MESSAGES = {
     'Kopierad!': 'Copied!',
     'CV:t kunde inte visas. Ladda ner det istället.': 'The CV couldn’t be displayed. Download it instead.'
@@ -68,7 +61,7 @@
   var param = new URLSearchParams(location.search).get('lang');
   if (param === 'ask') {
     try { localStorage.removeItem(KEY); } catch (e) {}
-    history.replaceState(null, '', location.pathname + location.hash);   // so the reload after choosing doesn't ask again
+    history.replaceState(null, '', location.pathname + location.hash); 
   }
   if (param === 'sv' || param === 'en') save(param);
   var lang = (param === 'sv' || param === 'en') ? param : load();
@@ -80,7 +73,7 @@
   function translate() {
     document.documentElement.lang = 'en';
       document.querySelectorAll('.content p, .content h2, .content h3, .content .pf-meta, #sidebar .pf-side-tag').forEach(function (el) {
-      var target = el.querySelector(':scope > .me-2') || el;   // keeps the theme's heading anchor link
+      var target = el.querySelector(':scope > .me-2') || el; 
       var key = clean(target.textContent);
       if (Object.prototype.hasOwnProperty.call(TEXT, key)) target.innerHTML = TEXT[key];
     });
@@ -92,12 +85,12 @@
 
   function change(to) {
     save(to);
-    if (load() !== to) { location.search = '?lang=' + to; return; }   // storage is blocked
-    history.replaceState(null, '', location.pathname + location.hash);   // an old ?lang= must not override
+    if (load() !== to) { location.search = '?lang=' + to; return; }
+    history.replaceState(null, '', location.pathname + location.hash); 
     location.reload();
   }
 
-  /* flag button, first in the bottom row of the sidebar. Shows the current language; click to swap */
+  
   var FLAGS = {
     sv: '<svg viewBox="0 0 16 10" preserveAspectRatio="none" width="20" height="13" aria-hidden="true">' +
           '<path fill="#006aa7" d="M0 0h16v10H0z"/><path fill="#fecc00" d="M5 0h2v4h9v2H7v4H5V6H0V4h5z"/></svg>',
@@ -131,7 +124,7 @@
       done();
       return;
     }
-    box.style.pointerEvents = 'none';   // no double clicks mid-flight
+    box.style.pointerEvents = 'none'; 
     box.classList.add('is-leaving');
 
     var flag = document.querySelector('#sidebar .pf-flag');
@@ -139,7 +132,7 @@
     var f = flag && flag.getBoundingClientRect();
     var visible = f && f.width && f.right > 0 && f.left < innerWidth && f.bottom > 0 && f.top < innerHeight;
 
-    // distance from the box's center to the flag's center
+    
     var x = visible ? f.left + f.width / 2 - (b.left + b.width / 2) : 0;
     var y = visible ? f.top + f.height / 2 - (b.top + b.height / 2) : 12;
     var end = visible ? f.width / b.width : .96;
@@ -148,7 +141,7 @@
     var frames = [];
     for (var i = 0; i <= 60; i++) {
       var t = i / 60;
-      var e = t * t * t * (t * (t * 6 - 15) + 10);   // very soft start and landing
+      var e = t * t * t * (t * (t * 6 - 15) + 10); 
       var px = 2 * (1 - e) * e * (x * .5) + e * e * x;
       var py = 2 * (1 - e) * e * (y * .5 - lift) + e * e * y;
       var swell = 1 + .06 * Math.sin(Math.PI * Math.min(t / .35, 1));
@@ -193,10 +186,10 @@
     });
 
     document.body.appendChild(box);
-    box.open = true;   // shows it in the corner without blocking the page or taking focus
+    box.open = true;
   }
 
-  /* loaded with "defer", so the page is already parsed here */
+  
   addFlag();
   if (lang === 'en') translate();
   else if (lang !== 'sv') ask();
