@@ -173,3 +173,13 @@
 </aside>
 <!-- #sidebar -->
 {% include pf-wave.html %}
+
+
+<script>
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('#topbar-title')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    window.location.href = '{{ "/" | relative_url }}';
+  }, true);
+</script>

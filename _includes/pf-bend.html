@@ -37,7 +37,7 @@
     fps: 30,      /* frame cap for the slow drift */
     dragFps: 60,  /* frame cap while dragging and gliding */
     maxDpr: 1,  /* render resolution cap: lower = faster (1 = fastest, 2 = sharpest) */
-    gap: 40,  /* px between the About Me button and the top of the strip */
+    gap: {% if page.layout == 'home' %}90{% else %}40{% endif %},
     footGap: -6,  /* px between the bottom of the images and the footer */
     band: [0.357, 0.879]  /* top/bottom of the flat strip inside the canvas (0..1) */
   };
