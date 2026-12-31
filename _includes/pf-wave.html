@@ -1,12 +1,11 @@
 <script>
 (function () {
   var AMP = 1.3;
-  var BASE = 6 * AMP + 2;    // resting distance of the wave from the sidebar edge
-  var W = BASE + 17 * AMP;      // strip width in px
-  var STEP = 6;    // px between points on the edge
+  var BASE = 6 * AMP + 2;
+  var W = BASE + 17 * AMP;
+  var STEP = 6;
   var FPS = 30;
 
-  // Skip on machines with no real GPU, same check as pf-bend
   function softwareOnly() {
     var gl = document.createElement('canvas').getContext('webgl');
     if (!gl) return true;
@@ -31,7 +30,7 @@
       'px;pointer-events:none;z-index:98;display:none';
     document.body.appendChild(strip);
 
-    /* Copy the sidebar's colour and grain, lined up so there is no seam */
+    
     function match() {
       var s = getComputedStyle(sidebar);
       var r = sidebar.getBoundingClientRect();
@@ -62,7 +61,7 @@
     }
 
     function draw(now) {
-      if (!calm.matches) frame = requestAnimationFrame(draw); /* reduced motion: one still frame */
+      if (!calm.matches) frame = requestAnimationFrame(draw);
       if (now - last < 1000 / FPS - 2) return;
       last = now;
       match();
