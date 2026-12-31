@@ -6,32 +6,32 @@ order: 1
 <script>document.title = 'About | Einar Lundqvist';</script>
 <p class="pf-typer" data-phrases="Architecture enjoyer|Blue noise <3|Guessr gamer|Coffee powered"></p>
 <section class="pf-section">
-<p>Jag är en Technical Artist med fokus på shaders. Jag Studerar Procedural Art på The Game Assembly (TGA) i Stockholm och har en bakgrund i spelprogrammering. <strong>Jag söker en praktikplats i höst (2027)</strong> där jag kan vidareutvecklas inom tech art och få nya kunskaper inom shaders, rendering och video game graphics!</p>
+<p>I’m a Technical Artist focused on shaders. I study Procedural Art at The Game Assembly (TGA) in Stockholm and have a background in game programming. <strong>I’m looking for an internship in autumn 2027</strong> where I can keep growing in tech art and learn more about shaders, rendering and video game graphics!</p>
 </section>
 
-<h2 class="pf-tl-title">Utbildning</h2>
+<h2 class="pf-tl-title">Education</h2>
 <ol class="pf-timeline">
 <li>
 <time>2022 – 2025</time>
 <details class="pf-more">
 <summary>
-<h3>LBS Norra – Spelprogrammering</h3>
-<span class="pf-meta">Gymnasieutbildning · Solna, Stockholm</span>
+<h3>LBS Norra – Game Programming</h3>
+<span class="pf-meta">Upper secondary school · Solna, Stockholm</span>
 </summary>
-<p>Spelprogrammering, spelutveckling och produktutveckling med Game-Jams i grupp ~8 personer.</p>
+<p>Game programming, game development and product development, including game jams in teams of about 8.</p>
 </details>
 </li>
 <li>
 <time>2025 – 2028</time>
 <details class="pf-more">
 <summary>
-<h3>The Game Assembly – Procedural art</h3>
-<span class="pf-meta">Yrkeshögskola · Stora Essingen, Stockholm</span>
+<h3>The Game Assembly – Procedural Art</h3>
+<span class="pf-meta">Higher vocational education · Stora Essingen, Stockholm</span>
 </summary>
-<p>Arbetar med spelprojekt som utvecklas under flera månader ~18 personer, fyra timmar om dagen.</p>
-<p>Individuellt arbete inom procedural/tech art, resterande fyra timmarna av skoldagen.</p>
+<p>Four hours a day on game projects developed over several months in teams of about 18.</p>
+<p>The other four hours of the school day go to individual procedural and tech art work.</p>
 </details>
-<p><strong>Planerad praktikperiod September 2027 – April 2028.</strong></p>
+<p><strong>Planned internship period: September 2027 – April 2028.</strong></p>
 </li>
 </ol>
 
@@ -49,18 +49,18 @@ order: 1
 </section>
 
 <section class="pf-section">
-<h2 class="pf-h">Softwares:</h2>
+<h2 class="pf-h">Software:</h2>
 <ul class="pf-skills">
-{% include pf-skill.html name="Houdini" icon="Houdini.webp" color="#ff6a00" tip="Procedurell modellering, HDAs, VEX, VATs, simuleringar och export till spelmotor." %}
-{% include pf-skill.html name="Blender" icon="Blender.webp" color="#ea7600" tip="Modellering, UV-wrapping, retopologi, baking, Geometry Nodes och Python addons." %}
-{% include pf-skill.html name="Designer" icon="SubstanceDesigner.webp" color="#99E73F" tip="tiling PBR-material, VFX texturer, Mesh textur bakning." %}
-{% include pf-skill.html name="Painter" icon="SubstancePainter.webp" color="#97E53E" tip="PBR-texturering, baking, smart materials." %}
-{% include pf-skill.html name="Unreal" icon="Unreal.webp" color="#FFFFFF" tip="Material graph shaders, Blueprints, Niagara, PCG, Houdini Engine HDAs & VATs." %}
-{% include pf-skill.html name="Unity" icon="Unity.webp" color="#808080" tip="Spelprogrammering C#, Shader Graph, HLSL, lighting och custom editor tools." %}
-{% include pf-skill.html name="Miro" icon="Miro.webp" color="#FFDD33" tip="Moodboards, brainstorming, pipeline-blockouts, planering och retrospectives i team." %}
-{% include pf-skill.html name="Perforce P4V" icon="P4V.webp" color="#4BB2EB" tip="Versionshantering i grupprojekt, fillåsning och konflikthantering." %}
-{% include pf-skill.html name="YouTrack" icon="YouTrack.webp" color="#FB43E9" tip="Sprintplanering, agilt arbete, estimering och tids -hantering." %}
-{% include pf-skill.html name="GitHub" icon="GitHub.webp" color="#8900E3" tip="Versionshantering, branches, pull requests, merge-konflikter." %}
+{% include pf-skill.html name="Houdini" icon="Houdini.webp" color="#ff6a00" tip="Procedural modelling, HDAs, VEX, VATs, simulations and export to game engines." %}
+{% include pf-skill.html name="Blender" icon="Blender.webp" color="#ea7600" tip="Modelling, UV unwrapping, retopology, baking, Geometry Nodes and Python add-ons." %}
+{% include pf-skill.html name="Designer" icon="SubstanceDesigner.webp" color="#99E73F" tip="Tiling PBR materials, VFX textures and mesh texture baking." %}
+{% include pf-skill.html name="Painter" icon="SubstancePainter.webp" color="#97E53E" tip="PBR texturing, baking and smart materials." %}
+{% include pf-skill.html name="Unreal" icon="Unreal.webp" color="#FFFFFF" tip="Material graph shaders, Blueprints, Niagara, PCG, Houdini Engine HDAs and VATs." %}
+{% include pf-skill.html name="Unity" icon="Unity.webp" color="#808080" tip="C# game programming, Shader Graph, HLSL, lighting and custom editor tools." %}
+{% include pf-skill.html name="Miro" icon="Miro.webp" color="#FFDD33" tip="Moodboards, brainstorming, pipeline blockouts, planning and team retrospectives." %}
+{% include pf-skill.html name="Perforce P4V" icon="P4V.webp" color="#4BB2EB" tip="Version control in team projects, file locking and conflict resolution." %}
+{% include pf-skill.html name="YouTrack" icon="YouTrack.webp" color="#FB43E9" tip="Sprint planning, agile workflows, estimation and time management." %}
+{% include pf-skill.html name="GitHub" icon="GitHub.webp" color="#8900E3" tip="Version control, branches, pull requests and merge conflicts." %}
 </ul>
 </section>
 

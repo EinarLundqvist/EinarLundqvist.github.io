@@ -129,7 +129,7 @@
     '  if(abs(floor(t/tw)-hov)>.5) return;',
     '  vec2 size=vec2(tw*(1.-2.*gapF),(y1-y0)*res.y)/pxr;',
     '  vec2 p=vec2(mod(t,tw)-tw*gapF,v*(y1-y0)*res.y)/pxr;',
-    '  float rad=4.;',
+    '  float rad=10.;',
     '  float r0=roundA(p,size,rad),r1=roundA(p-1.5,size-3.,rad-1.5),r2=roundA(p-3.5,size-7.,max(rad-3.5,0.));',
     '  vec2 q=size*.5+(p-size*.5)/mix(1.04,1.,amt);',
     '  vec2 c=min(q,size-q)-13.6;',
@@ -190,7 +190,7 @@
     var x = c.getContext('2d');
     var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
     var bandCss = (CFG.band[1] - CFG.band[0]) * canvas.getBoundingClientRect().height;
-    var radius = 0.3 * rem * TILE_H / (bandCss || TILE_H);  /* screen size -> atlas pixels */
+    var radius = 0.625 * rem * TILE_H / (bandCss || TILE_H);
 
     list.forEach(function (t, i) {
       var iw = t.img.naturalWidth, ih = t.img.naturalHeight;

@@ -283,15 +283,13 @@
       return new Promise(function (r) { setTimeout(function () { if (mine === run) r(); }, ms); });
     }
 
-    var en = document.documentElement.hasAttribute('data-pf-lang');
     var toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'pf-typer-toggle';
     el.insertBefore(toggle, text);
 
     function update() {
-      var label = stopped ? (en ? 'Start typing' : 'Starta skrivningen')
-                          : (en ? 'Stop typing' : 'Stoppa skrivningen');
+      var label = stopped ? 'Start typing' : 'Stop typing';
       toggle.title = label;
       toggle.setAttribute('aria-label', label);
       toggle.innerHTML = '<i class="fas fa-' + (stopped ? 'play' : 'pause') + '" aria-hidden="true"></i>';
@@ -655,7 +653,7 @@ document.addEventListener('click', function (e) {
     var note = document.createElement('div');
     note.className = 'pf-tip is-on';
     note.setAttribute('role', 'status');
-    note.textContent = window.pfT ? window.pfT('Kopierad!') : 'Kopierad!';
+    note.textContent = 'Copied!';
     document.body.appendChild(note);
 
     var r = btn.getBoundingClientRect();
@@ -784,4 +782,121 @@ document.addEventListener('click', function (e) {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+
+(function () {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var REACH = 120;
+  var ZONE = { top: 30, right: 150, bottom: 100, left: 150 }; 
+  var PULL = 0.1;  
+  var MAX = 10;   
+
+  var state = new WeakMap();
+  var px = -9999, py = -9999, frame = 0;
+
+  function clamp(v) { return Math.max(-MAX, Math.min(MAX, v)); }
+
+  function tick() {
+    var moving = false;
+
+    document.querySelectorAll('.pf-btn').forEach(function (btn) {
+
+      var s = state.get(btn) || { x: 0, y: 0, vx: 0, vy: 0 };
+      var r = btn.getBoundingClientRect();
+      if (!r.width) return;
+
+      var dx = px - (r.left + r.width / 2 - s.x);
+      var dy = py - (r.top + r.height / 2 - s.y);
+      var wrap = btn.closest('.pf-cv-wrap');
+      var near;
+
+      if (wrap && !wrap.classList.contains('pf-cv-get')) {
+        near = (dx > -r.width / 2 - ZONE.left &&
+                dx <  r.width / 2 + ZONE.right &&
+                dy > -r.height / 2 - ZONE.top &&
+                dy <  r.height / 2 + ZONE.bottom) ||
+               wrap.matches(':hover'); 
+      } else {
+        near = Math.hypot(
+          Math.max(Math.abs(dx) - r.width / 2, 0),
+          Math.max(Math.abs(dy) - r.height / 2, 0)
+        ) < REACH;
+      }
+
+      var tx = near ? clamp(dx * PULL) : 0;
+      var ty = near ? clamp(dy * PULL) : 0;
+
+      const siffness = 0.2;
+      const dampning = 0.65;
+      
+      s.vx = (s.vx + (tx - s.x) * siffness) * dampning;
+      s.vy = (s.vy + (ty - s.y) * siffness) * dampning;
+      s.x += s.vx;
+      s.y += s.vy;
+
+      if (Math.abs(tx - s.x) + Math.abs(ty - s.y) + Math.abs(s.vx) + Math.abs(s.vy) > 0.05) {
+        moving = true;
+      } else {
+        s.x = tx;
+        s.y = ty;
+      }
+
+      state.set(btn, s);
+      btn.style.translate = s.x + 'px ' + s.y + 'px';
+      if (wrap) {
+        wrap.style.setProperty('--cx', s.x + 'px');
+        wrap.style.setProperty('--cy', s.y + 'px');
+      }
+      btn.style.setProperty('--mx', s.x * 0.35 + 'px');
+      btn.style.setProperty('--my', s.y * 0.35 + 'px');
+    });
+
+    frame = moving ? requestAnimationFrame(tick) : 0;
+  }
+
+  function wake() { if (!frame) frame = requestAnimationFrame(tick); }
+
+  document.addEventListener('pointermove', function (e) {
+    px = e.clientX;
+    py = e.clientY;
+    wake();
+  }, { passive: true });
+
+  document.documentElement.addEventListener('pointerleave', function () {
+    px = py = -9999;
+    wake();
+  });
+
+  addEventListener('scroll', wake, { passive: true });
+})();
+
+
+(function () {
+  function init() {
+    document.querySelectorAll('.pf-btn').forEach(function (btn) {
+
+      var home = btn.closest('.pf-cv-wrap');
+      if (!home) {
+        home = document.createElement('span');
+        btn.before(home);
+        home.appendChild(btn);
+      }
+      home.classList.add('pf-home');
+
+      new ResizeObserver(function () {
+        if (home.classList.contains('is-floating')) return;
+        home.style.minWidth = Math.max(btn.offsetWidth, parseFloat(home.style.minWidth) || 0) + 'px';
+        home.style.minHeight = Math.max(btn.offsetHeight, parseFloat(home.style.minHeight) || 0) + 'px';
+      }).observe(btn);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();

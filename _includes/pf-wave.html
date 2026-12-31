@@ -1,0 +1,110 @@
+<script>
+(function () {
+  var AMP = 1.3;
+  var BASE = 6 * AMP + 2;    // resting distance of the wave from the sidebar edge
+  var W = BASE + 17 * AMP;      // strip width in px
+  var STEP = 6;    // px between points on the edge
+  var FPS = 30;
+
+  // Skip on machines with no real GPU, same check as pf-bend
+  function softwareOnly() {
+    var gl = document.createElement('canvas').getContext('webgl');
+    if (!gl) return true;
+    var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    var rn = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+    var lose = gl.getExtension('WEBGL_lose_context');
+    if (lose) lose.loseContext();
+    return /swiftshader|basic render|llvmpipe|softpipe|software/i.test(rn);
+  }
+
+  function init() {
+    var sidebar = document.getElementById('sidebar');
+    if (!sidebar || window.pfWave || softwareOnly()) return;
+    window.pfWave = true;
+
+    var wide = matchMedia('(min-width: 992px)');
+    var calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+    var strip = document.createElement('div');
+    strip.setAttribute('aria-hidden', 'true');
+    strip.style.cssText = 'position:fixed;top:0;bottom:0;width:' + W +
+      'px;pointer-events:none;z-index:98;display:none';
+    document.body.appendChild(strip);
+
+    // Copy the sidebar's colour and grain, lined up so there is no seam
+    function match() {
+      var s = getComputedStyle(sidebar);
+      var r = sidebar.getBoundingClientRect();
+      strip.style.left = r.right + 'px';
+      strip.style.backgroundColor = s.backgroundColor;
+      strip.style.backgroundImage = s.backgroundImage;
+      strip.style.backgroundSize = s.backgroundSize;
+      strip.style.backgroundPosition = -r.width + 'px 0';
+    }
+
+    var frame = 0, last = 0, mouseY = -999, pull = 0, target = 0;
+
+    function cut(t) {
+      var h = window.innerHeight;
+      var points = ['0 0'];
+      for (var y = 0; y < h + STEP; y += STEP) {
+        var d = y - mouseY;
+        var bulge = Math.exp(-d * d / 3600) * pull;
+        var x = BASE + AMP *
+          (Math.sin(y * 0.018 + t * 1.1) * 3.2 +
+          Math.sin(y * 0.041 - t * 1.7) * 1.8 +
+          Math.sin(y * 0.093 + t * 2.6) * 0.7 +
+          bulge * (9 + 2 * Math.sin(d * 0.09 - t * 7)));
+        points.push(x.toFixed(2) + 'px ' + y + 'px');
+      }
+      points.push('0 ' + (h + STEP) + 'px');
+      strip.style.clipPath = 'polygon(' + points.join(',') + ')';
+    }
+
+    function draw(now) {
+      if (!calm.matches) frame = requestAnimationFrame(draw); // reduced motion: one still frame
+      if (now - last < 1000 / FPS - 2) return;
+      last = now;
+      match();
+      pull += (target - pull) * 0.12;
+      cut(now / 1000);
+    }
+
+    function toggle() {
+      var on = wide.matches && !document.hidden;
+      cancelAnimationFrame(frame);
+      strip.style.display = on ? 'block' : 'none';
+      if (!on) return;
+      match();
+      last = 0;
+      pull = target = 0;
+      frame = requestAnimationFrame(draw);
+    }
+
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || calm.matches) return;
+      var dist = Math.abs(e.clientX - sidebar.getBoundingClientRect().right);
+      mouseY = e.clientY;
+      target = Math.max(0, 1 - dist / 90);
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () { target = 0; });
+
+    wide.addEventListener('change', toggle);
+    calm.addEventListener('change', toggle);
+    document.addEventListener('visibilitychange', toggle);
+    window.addEventListener('resize', toggle);
+    new ResizeObserver(toggle).observe(sidebar);
+    new MutationObserver(function () { setTimeout(toggle, 100); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme', 'data-mode'] });
+
+    window.addEventListener('load', toggle);
+    window.addEventListener('pageshow', toggle);
+    sidebar.addEventListener('transitionend', match);
+    
+    toggle();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>

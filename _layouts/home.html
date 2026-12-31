@@ -59,6 +59,18 @@ layout: default
 {% endfor %}
 {% assign posts = main_posts | concat: game_posts %}
 
+{% if paginator.page == 1 %}
+  <header class="pf-mobile-intro">
+    {%- if site.avatar != empty and site.avatar -%}
+      {%- capture avatar_url -%}{% include media-url.html src=site.avatar %}{%- endcapture -%}
+      <span class="pf-mobile-avatar" role="img" aria-label="Portrait of {{ site.title | xml_escape }}" style="background-image:url('{{ avatar_url | strip }}')"></span>
+    {%- endif -%}
+    <h1>{{ site.title }}</h1>
+    <p class="pf-mobile-role">Technical Artist</p>
+    <p class="pf-mobile-bio">Real-time graphics, shaders and pipeline tools</p>
+  </header>
+{% endif %}
+
 <div class="pf-works pf-ledger">
   {% for post in posts %}
     {%- comment -%} Preview image {%- endcomment -%}
