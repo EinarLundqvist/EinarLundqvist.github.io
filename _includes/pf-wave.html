@@ -31,7 +31,7 @@
       'px;pointer-events:none;z-index:98;display:none';
     document.body.appendChild(strip);
 
-    // Copy the sidebar's colour and grain, lined up so there is no seam
+    /* Copy the sidebar's colour and grain, lined up so there is no seam */
     function match() {
       var s = getComputedStyle(sidebar);
       var r = sidebar.getBoundingClientRect();
@@ -62,7 +62,7 @@
     }
 
     function draw(now) {
-      if (!calm.matches) frame = requestAnimationFrame(draw); // reduced motion: one still frame
+      if (!calm.matches) frame = requestAnimationFrame(draw); /* reduced motion: one still frame */
       if (now - last < 1000 / FPS - 2) return;
       last = now;
       match();
