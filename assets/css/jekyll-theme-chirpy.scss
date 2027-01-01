@@ -2797,3 +2797,49 @@ a.pf-btn,
 
   html { overflow-x: clip; } /* stops the full-width layer causing sideways scroll */
 }
+
+@media (max-width: 849.98px) {
+  #sidebar-trigger,
+  #search-trigger {
+    font-size: 1.4rem;
+    min-width: 3rem;
+    min-height: 3rem; /* bigger tap area */
+  }
+}
+
+@media (max-width: 849.98px) {
+  .pf-mobile-intro + .pf-ledger article.pf-work:first-of-type::before {
+    content: "░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░";
+    display: block;
+    height: 12px;
+    margin-bottom: var(--pf-gap);
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: center;
+    font: 12px/12px var(--pf-mono);
+    color: #6e6e6e;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
+  }
+
+  .pf-mobile-intro { margin-bottom: 1.25rem; } /* space above the divider */
+}
+
+@media (max-width: 991.98px) {
+  .pf-ledger .pf-work.pf-work-head {
+  margin-block: 2.5rem .5rem; /* more space above than below */
+  gap: .75rem;
+}
+
+.pf-work-head h2 {
+  font-size: 1.25rem; /* your original size */
+  letter-spacing: .14em;
+  margin-right: -.14em;
+  white-space: nowrap;
+}
+
+  .pf-ledger .pf-work.pf-work-head::before,
+  .pf-ledger .pf-work.pf-work-head::after {
+    font-size: 12px;
+  }
+}
